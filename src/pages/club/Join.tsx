@@ -6,8 +6,10 @@ export function Join() {
   const nav = useNavigate()
 
   return (
-    <Grid container mt={2} spacing={3}>
-      <Grid item xs={12}>
+    <Grid container spacing={3} sx={{
+      mt: 2
+    }}>
+      <Grid size={12}>
         <Alert severity="info">
           <Typography variant="body2" sx={{ mb: 1 }}>
             <strong>Wichtiger Hinweis:</strong> Der Mitgliedsbeitrag erhöht sich{" "}
@@ -23,7 +25,11 @@ export function Join() {
           </Link>
         </Alert>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Typography variant="h5">Mitgliedsbeiträge (jährlich)</Typography>
         <Box sx={{ mt: 2 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: "bold", mb: 1 }}>
@@ -42,7 +48,11 @@ export function Join() {
           </ul>
         </Box>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Typography gutterBottom variant="h5">
           Aufnahmeantrag
         </Typography>
@@ -56,5 +66,5 @@ export function Join() {
         </Typography>
       </Grid>
     </Grid>
-  )
+  );
 }

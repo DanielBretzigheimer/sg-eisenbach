@@ -20,8 +20,18 @@ export function Youth() {
 
   return (
     <>
-      <Grid container spacing={2} mt={1} mb={2}>
-        <Grid item xs={12} md={6}>
+      <Grid
+        container
+        spacing={2}
+        sx={{
+          mt: 1,
+          mb: 2
+        }}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6
+          }}>
           <Card>
             <CardContent>
               <Typography variant="h5" gutterBottom>
@@ -41,14 +51,20 @@ export function Youth() {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} md={6}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6
+          }}>
           <Card>
             <CardContent>
               <Typography variant="h5" gutterBottom>
                 Jugend Ausflüge und Termine
               </Typography>
               {events.length === 0 ? (
-                <Typography color="text.secondary">
+                <Typography sx={{
+                  color: "text.secondary"
+                }}>
                   Aktuell sind keine weiteren Termine für dieses Jahr geplant.
                 </Typography>
               ) : (
@@ -73,27 +89,43 @@ export function Youth() {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={6} md={3}>
+        <Grid
+          size={{
+            xs: 6,
+            md: 3
+          }}>
           <CaptionImage
             src="images/pages/youth/rifle.jpg"
             label="Luft-/Lichtgewehr"
           />
         </Grid>
-        <Grid item xs={6} md={3}>
+        <Grid
+          size={{
+            xs: 6,
+            md: 3
+          }}>
           <CaptionImage
             src="images/pages/youth/blow-gun.jpg"
             label="Blasrohr"
           />
         </Grid>
-        <Grid item xs={6} md={3}>
+        <Grid
+          size={{
+            xs: 6,
+            md: 3
+          }}>
           <CaptionImage src="images/pages/youth/bow.jpg" label="Bogen" />
         </Grid>
       </Grid>
       <Grid container spacing={2}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography variant="h4">Jugendleiter</Typography>
         </Grid>
-        <Grid item xs={6} md={3}>
+        <Grid
+          size={{
+            xs: 6,
+            md: 3
+          }}>
           <CaptionImage
             src="images/pages/youth/youth-leader-1.jpg"
             label="Daniel Bretzigheimer"
@@ -102,7 +134,11 @@ export function Youth() {
             }
           />
         </Grid>
-        <Grid item xs={6} md={3}>
+        <Grid
+          size={{
+            xs: 6,
+            md: 3
+          }}>
           <CaptionImage
             src="images/pages/youth/youth-leader-2.jpg"
             label="Willi Korn"
@@ -110,5 +146,5 @@ export function Youth() {
         </Grid>
       </Grid>
     </>
-  )
+  );
 }

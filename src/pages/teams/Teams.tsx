@@ -13,9 +13,13 @@ export function Teams() {
   const navigate = useNavigate()
 
   return (
-    <Grid container mt={2} spacing={2}>
-      <Grid item xs={12}>
-        <Typography variant="h2" textAlign="center">
+    <Grid container spacing={2} sx={{
+      mt: 2
+    }}>
+      <Grid size={12}>
+        <Typography variant="h2" sx={{
+          textAlign: "center"
+        }}>
           Mannschaften
         </Typography>
       </Grid>
@@ -107,5 +111,5 @@ export function Teams() {
         </List>
       </TeamCategory>*/}
     </Grid>
-  )
+  );
 }

@@ -8,7 +8,7 @@ export function ShootingRange50Meter() {
 
   return (
     <Grid container spacing={2}>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography gutterBottom variant="h2">
           50 Meter Stand
         </Typography>
@@ -22,26 +22,42 @@ export function ShootingRange50Meter() {
           KK-Gewehren genutzt werden.
         </Typography>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <CaptionImage
           src="images/pages/shooting-ranges/50-meter/closed.jpg"
           label="Geschlossen"
         />
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <CaptionImage
           src="images/pages/shooting-ranges/50-meter/open.jpg"
           label="Offen"
         />
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Typography gutterBottom>
           Ebenfalls bietet der Stand zusätzlich zum stehend Schießen auch die
           Möglichkeit sitzend oder liegend zu schießen. Hierfür befindet sich im
           vorderen Bereich eine Ausklappbare Liegefläche.
         </Typography>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Typography gutterBottom>
           Die letzten 20 Meter können zusätzlich als{" "}
           <Link onClick={() => nav(`/${RoutePath.ShootingRanges}/bow`)}>
@@ -55,5 +71,5 @@ export function ShootingRange50Meter() {
         />
       </Grid>
     </Grid>
-  )
+  );
 }

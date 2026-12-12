@@ -74,11 +74,13 @@ export function EventCard({ event }: EventCardProps) {
           >
             {event.title}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>
             {event.description}
           </Typography>
         </CardContent>
       </CardActionArea>
     </Card>
-  )
+  );
 }

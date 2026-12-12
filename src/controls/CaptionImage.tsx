@@ -19,15 +19,15 @@ export function CaptionImage(props: LabelImageProps) {
         />
         {props.title && (
           <Box
-            position="absolute"
-            width="100%"
-            p={2}
-            bottom={0}
             sx={{
               background:
                 "linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 70%, rgba(1,1,1,0) 100%)",
               display: { xs: "none", md: "block" },
               overflow: "hidden",
+              position: "absolute",
+              width: "100%",
+              p: 2,
+              bottom: 0,
             }}
           >
             <Typography color="white" variant="h5" sx={{ fontWeight: 500 }}>
@@ -37,11 +37,6 @@ export function CaptionImage(props: LabelImageProps) {
         )}
         {props.label && (
           <Box
-            position="absolute"
-            width="100%"
-            p={1}
-            pt={2}
-            bottom={0}
             sx={{
               background:
                 "linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 70%, rgba(1,1,1,0) 100%)",
@@ -51,6 +46,12 @@ export function CaptionImage(props: LabelImageProps) {
                 whiteSpace: "nowrap",
               },
               "&:hover .MuiTypography-root": { whiteSpace: "normal" },
+              position: "absolute",
+              width: "100%",
+              p: 1,
+              pt: 2,
+              bottom: 0,
+              color: "white",
             }}
           >
             <Typography color="white" variant="caption">
@@ -66,10 +67,10 @@ export function CaptionImage(props: LabelImageProps) {
     return (
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Box
-          position="relative"
           sx={{
             borderRadius: 4,
             overflow: "hidden",
+            position: "relative",
           }}
         >
           {getImageContent()}

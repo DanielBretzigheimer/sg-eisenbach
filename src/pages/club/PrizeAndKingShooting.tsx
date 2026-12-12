@@ -2,8 +2,10 @@ import { Grid, Typography } from "@mui/material"
 
 export function PrizeAndKingShooting() {
   return (
-    <Grid container mt={2} spacing={2}>
-      <Grid item xs={12}>
+    <Grid container spacing={2} sx={{
+      mt: 2
+    }}>
+      <Grid size={12}>
         <Typography gutterBottom variant="h4">
           Preisschießen
         </Typography>
@@ -25,7 +27,7 @@ export function PrizeAndKingShooting() {
           besten Teiler vorweisen kann.
         </Typography>
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography gutterBottom variant="h4">
           Königsschießen
         </Typography>
@@ -39,7 +41,7 @@ export function PrizeAndKingShooting() {
           Schützenkönigs findet eine Woche später auf der Königsfeier statt.
         </Typography>
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography gutterBottom variant="h4">
           Königsfeier
         </Typography>
@@ -51,5 +53,5 @@ export function PrizeAndKingShooting() {
         </Typography>
       </Grid>
     </Grid>
-  )
+  );
 }

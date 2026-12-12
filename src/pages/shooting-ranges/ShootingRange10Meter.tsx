@@ -7,7 +7,7 @@ export function ShootingRange10Meter() {
 
   return (
     <Grid container spacing={2}>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography gutterBottom variant="h2">
           10 Meter Stand
         </Typography>
@@ -25,12 +25,24 @@ export function ShootingRange10Meter() {
           Verfügung.
         </Typography>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Stack direction="row" spacing={2}>
-          <Box flexGrow={3} width={0}>
+          <Box
+            sx={{
+              flexGrow: 3,
+              width: 0
+            }}>
             <img src="images/pages/shooting-ranges/10-meter/range-count.jpg" />
           </Box>
-          <Box flexGrow={7} width={0}>
+          <Box
+            sx={{
+              flexGrow: 7,
+              width: 0
+            }}>
             <Typography gutterBottom variant="h4">
               Elektronische Schießstände
             </Typography>
@@ -45,12 +57,24 @@ export function ShootingRange10Meter() {
           </Box>
         </Stack>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Stack direction="row" spacing={2}>
-          <Box flexGrow={3} width={0}>
+          <Box
+            sx={{
+              flexGrow: 3,
+              width: 0
+            }}>
             <img src="images/pages/shooting-ranges/10-meter/touch-score.jpg" />
           </Box>
-          <Box flexGrow={7} width={0}>
+          <Box
+            sx={{
+              flexGrow: 7,
+              width: 0
+            }}>
             <Typography gutterBottom variant="h4">
               DISAG Touch Score
             </Typography>
@@ -66,5 +90,5 @@ export function ShootingRange10Meter() {
         </Stack>
       </Grid>
     </Grid>
-  )
+  );
 }

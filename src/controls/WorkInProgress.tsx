@@ -4,7 +4,12 @@ import CraneIcon from "@mui/icons-material/Build"
 export function WorkInProgress() {
   return (
     <p>
-      <Stack direction="row" gap={2} alignItems="center">
+      <Stack
+        direction="row"
+        sx={{
+          gap: 2,
+          alignItems: "center"
+        }}>
         <CraneIcon fontSize="large" />
         <Typography>
           Wir führen gerade umbauarbeiten durch und diese Seite steht noch nicht
@@ -12,5 +17,5 @@ export function WorkInProgress() {
         </Typography>
       </Stack>
     </p>
-  )
+  );
 }

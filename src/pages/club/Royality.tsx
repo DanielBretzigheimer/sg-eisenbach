@@ -22,8 +22,8 @@ type RoyalityProps = {
 
 export function Royality(props: RoyalityProps) {
   return (
-    <Grid item container spacing={2}>
-      <Grid item xs={12}>
+    <Grid container spacing={2}>
+      <Grid size={12}>
         <Typography variant="h4" gutterBottom>
           Königshaus {props.year}
         </Typography>
@@ -31,7 +31,11 @@ export function Royality(props: RoyalityProps) {
           <CaptionImage src={props.image.src} label={props.image.caption} />
         )}
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Typography variant="h5">Erwachsene</Typography>
         <Typography variant="overline">König</Typography>
         <Typography gutterBottom>{props.adult.king}</Typography>
@@ -46,7 +50,11 @@ export function Royality(props: RoyalityProps) {
           </>
         )}
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Typography variant="h5">Jugend</Typography>
         <Typography variant="overline">König</Typography>
         <Typography gutterBottom>{props.youth.king}</Typography>
@@ -56,5 +64,5 @@ export function Royality(props: RoyalityProps) {
         <Typography>{props.youth.secondKnight}</Typography>
       </Grid>
     </Grid>
-  )
+  );
 }

@@ -8,7 +8,11 @@ export function ShootingRangeBow() {
 
   return (
     <Grid container spacing={2}>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Typography gutterBottom variant="h2">
           Bogenplatz
         </Typography>
@@ -43,7 +47,11 @@ export function ShootingRangeBow() {
           Schützenhaus mitgenommen werden.
         </Typography>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Typography gutterBottom variant="h2">
           Bogenhalle
         </Typography>
@@ -64,5 +72,5 @@ export function ShootingRangeBow() {
         />
       </Grid>
     </Grid>
-  )
+  );
 }

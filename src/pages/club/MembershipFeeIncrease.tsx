@@ -6,7 +6,11 @@ export function MembershipFeeIncrease() {
   const nav = useNavigate()
 
   return (
-    <Box mt={2} mb={4}>
+    <Box
+      sx={{
+        mt: 2,
+        mb: 4
+      }}>
       <Typography variant="h4" sx={{ fontWeight: "bold", mb: 3 }}>
         Beitragserhöhung ab 2027
       </Typography>
@@ -18,12 +22,12 @@ export function MembershipFeeIncrease() {
         Mitgliedsbeitrag zu erhöhen.
       </Typography>
       <Box sx={{ mb: 3, lineHeight: 1.8 }}>
-        <Typography paragraph>
+        <Typography component="p">
           Daher möchten wir euch heute darüber informieren, dass sich der{" "}
           <strong>Mitgliedsbeitrag ab 2027 auf 50 € erhöht.</strong> (Abbuchung
           November 2026) Die Jugend ist von der Erhöhung ausgenommen.
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           <strong>
             Von diesem Beitrag werden 5 € direkt für unsere Jugendarbeit
             verwendet.
@@ -31,27 +35,27 @@ export function MembershipFeeIncrease() {
           Damit möchten wir unsere jungen Mitglieder gezielt fördern und ihnen
           auch in Zukunft attraktive Angebote und Möglichkeiten bieten.
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Die Beitragserhöhung ist notwendig, um gestiegene Kosten, wie z.B.
           Abgabe an den BSSB und DSB, Energiekosten, usw. auszugleichen und
           unsere Angebote und Leistungen weiterhin zuverlässig aufrechterhalten
           zu können.
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Wir haben uns diese Entscheidung nicht leicht gemacht. Gleichzeitig
           ist es uns wichtig, mit dem zusätzlichen Beitrag nicht nur unsere
           laufenden Aufgaben zu sichern, sondern auch in die Zukunft des Vereins
           zu investieren.
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Wir danken euch herzlich für eure Unterstützung, euer Verständnis und
           eure Treue.
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Gemeinsam sorgen wir dafür, dass unser Verein auch für die nächste
           Generation ein Ort der Gemeinschaft bleibt.
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Bei Fragen zur Beitragserhöhung könnt ihr euch jederzeit gerne an uns
           wenden.
         </Typography>
@@ -77,5 +81,5 @@ export function MembershipFeeIncrease() {
         </Typography>
       </Alert>
     </Box>
-  )
+  );
 }

@@ -61,7 +61,6 @@ export function ImageCarousel(props: ImageCarouselProps) {
 
   return (
     <Box
-      position="relative"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       sx={{
@@ -72,8 +71,8 @@ export function ImageCarousel(props: ImageCarouselProps) {
         height: "50vh",
         backgroundColor: "transparent",
         overflow: "hidden",
-      }}
-    >
+        position: "relative"
+      }}>
       <img
         src={currentImage.src}
         style={{
@@ -190,5 +189,5 @@ export function ImageCarousel(props: ImageCarouselProps) {
         ))}
       </Box>
     </Box>
-  )
+  );
 }

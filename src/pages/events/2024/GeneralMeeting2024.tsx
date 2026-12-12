@@ -2,7 +2,10 @@ import { Box, List, ListItem, Typography } from "@mui/material"
 
 export function GeneralMeeting2024() {
   return (
-    <Box mt={2}>
+    <Box
+      sx={{
+        mt: 2
+      }}>
       <Typography variant="h3" gutterBottom>
         Jahreshauptversammlung der Schützengesellschaft Eisenbach 2024
       </Typography>
@@ -40,5 +43,5 @@ export function GeneralMeeting2024() {
         Hauptversammlung einreichen!
       </Typography>
     </Box>
-  )
+  );
 }

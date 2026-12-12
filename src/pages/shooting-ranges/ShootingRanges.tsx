@@ -3,13 +3,22 @@ import { ShootingRangePreview } from "./ShootingRangePreview"
 
 export function ShootingRanges() {
   return (
-    <Grid container spacing={2} mt={2}>
-      <Grid item xs={12}>
-        <Typography variant="h2" textAlign="center">
+    <Grid container spacing={2} sx={{
+      mt: 2
+    }}>
+      <Grid size={12}>
+        <Typography variant="h2" sx={{
+          textAlign: "center"
+        }}>
           Schießstände
         </Typography>
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid
+        size={{
+          xs: 12,
+          sm: 6,
+          md: 3
+        }}>
         <ShootingRangePreview
           url="10-meter"
           name="10 Meter Stand"
@@ -17,7 +26,12 @@ export function ShootingRanges() {
           details={["Luftgewehr", "Luftpistole", "Lichtgewehr"]}
         />
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid
+        size={{
+          xs: 12,
+          sm: 6,
+          md: 3
+        }}>
         <ShootingRangePreview
           url="25-meter"
           name="25 Meter Stand"
@@ -25,7 +39,12 @@ export function ShootingRanges() {
           details={["Sportpistole", "Gebrauchspistole", "Vorderlader"]}
         />
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid
+        size={{
+          xs: 12,
+          sm: 6,
+          md: 3
+        }}>
         <ShootingRangePreview
           url="50-meter"
           name="50 Meter Stand"
@@ -33,7 +52,12 @@ export function ShootingRanges() {
           details={["KK-Gewehr"]}
         />
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid
+        size={{
+          xs: 12,
+          sm: 6,
+          md: 3
+        }}>
         <ShootingRangePreview
           url="bow"
           name="Bogenplatz/-halle"
@@ -42,5 +66,5 @@ export function ShootingRanges() {
         />
       </Grid>
     </Grid>
-  )
+  );
 }

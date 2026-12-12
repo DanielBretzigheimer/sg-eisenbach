@@ -12,7 +12,10 @@ import {
 
 export function TrailShooting() {
   return (
-    <Box mt={2}>
+    <Box
+      sx={{
+        mt: 2
+      }}>
       <Typography variant="h3" gutterBottom>
         Schnuppertraining
       </Typography>
@@ -165,5 +168,5 @@ export function TrailShooting() {
         </TableBody>
       </Table>
     </Box>
-  )
+  );
 }

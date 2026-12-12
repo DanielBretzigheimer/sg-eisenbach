@@ -19,7 +19,12 @@ export function TopBar(props: TopBarProps) {
     <AppBar color="inherit" enableColorOnDark={true} elevation={0}>
       <Container disableGutters>
         <Toolbar>
-          <Box width={56} mr={1} mt={0.5}>
+          <Box
+            sx={{
+              width: 56,
+              mr: 1,
+              mt: 0.5
+            }}>
             <img src="/images/logo.png" className="invert-dark" />
           </Box>
           <Typography sx={{ flexGrow: 1 }}>SG Eisenbach 1958 e.V.</Typography>
@@ -45,5 +50,5 @@ export function TopBar(props: TopBarProps) {
         </Toolbar>
       </Container>
     </AppBar>
-  )
+  );
 }

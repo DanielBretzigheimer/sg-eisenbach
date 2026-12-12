@@ -10,7 +10,6 @@ import {
   Typography,
 } from "@mui/material"
 import { Link } from "react-router-dom"
-import { RoutePath } from "../../RoutePath"
 import { PastEvents } from "./PastEvents"
 
 type Event = {
@@ -21,33 +20,14 @@ type Event = {
 }
 
 export function Events() {
-  const events: Event[] = [
-    {
-      title: "Preisschießen",
-      date: "27.10. - 24.11.2026",
-      time: "Di, Fr, So",
-      route: `/${RoutePath.Events}/2026/royal-shooting`,
-    },
-    {
-      title: "Gaukönigsball",
-      date: "07.11.2026",
-      time: "19:00 Uhr",
-    },
-    {
-      title: "Königsschießen",
-      date: "21.11.2026",
-      time: "14:00 Uhr",
-      route: `/${RoutePath.Events}/2026/royal-shooting`,
-    },
-    {
-      title: "Königsfeier",
-      date: "28.11.2026",
-      time: "19:00 Uhr",
-    },
-  ]
+  const events: Event[] = []
 
   return (
-    <Box mt={2}>
+    <Box
+      sx={{
+        mt: 2,
+      }}
+    >
       <Card>
         <CardContent>
           <Typography variant="h5">Termine</Typography>
@@ -65,7 +45,10 @@ export function Events() {
               <TableRow key={e.title}>
                 <TableCell>
                   {e.route ? (
-                    <Link to={e.route} style={{ textDecoration: "none", color: "inherit" }}>
+                    <Link
+                      to={e.route}
+                      style={{ textDecoration: "none", color: "inherit" }}
+                    >
                       <Typography
                         sx={{
                           color: "primary.main",

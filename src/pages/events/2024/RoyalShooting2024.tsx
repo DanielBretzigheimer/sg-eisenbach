@@ -3,7 +3,9 @@ import { Royality } from "../../club/Royality"
 
 export function RoyalShooting2024() {
   return (
-    <Stack gap={1.5}>
+    <Stack sx={{
+      gap: 1.5
+    }}>
       <Typography variant="h3">
         Die Schützengesellschaft Eisenbach kürt ihren neuen Schützenkönig
       </Typography>
@@ -64,31 +66,71 @@ export function RoyalShooting2024() {
       </Typography>
       <Typography>Für die Unterstützung bedanken wir uns bei:</Typography>
       <Grid container>
-        <Grid item xs={12} md={6} xl={4}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6,
+            xl: 4
+          }}>
           <Typography>Casa die Puglia, Eisenbach</Typography>
         </Grid>
-        <Grid item xs={12} md={6} xl={4}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6,
+            xl: 4
+          }}>
           <Typography>Bistro Stoppschild, Obernburg</Typography>
         </Grid>
-        <Grid item xs={12} md={6} xl={4}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6,
+            xl: 4
+          }}>
           <Typography>Stardöner, Obernburg</Typography>
         </Grid>
-        <Grid item xs={12} md={6} xl={4}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6,
+            xl: 4
+          }}>
           <Typography>Intersport Wolfstetter, Obernburg</Typography>
         </Grid>
-        <Grid item xs={12} md={6} xl={4}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6,
+            xl: 4
+          }}>
           <Typography>Schießsport Heil, Breuberg</Typography>
         </Grid>
-        <Grid item xs={12} md={6} xl={4}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6,
+            xl: 4
+          }}>
           <Typography>Continentale J. Beez, Eisenbach</Typography>
         </Grid>
-        <Grid item xs={12} md={6} xl={4}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6,
+            xl: 4
+          }}>
           <Typography>Möbel Kempf, Aschaffenburg</Typography>
         </Grid>
-        <Grid item xs={12} md={6} xl={4}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6,
+            xl: 4
+          }}>
           <Typography>CHRISTinas MiaPOSTella, Eisenbach</Typography>
         </Grid>
       </Grid>
     </Stack>
-  )
+  );
 }

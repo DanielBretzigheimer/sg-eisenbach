@@ -2,7 +2,10 @@ import { Box, Typography } from "@mui/material"
 
 export function Timeline() {
   return (
-    <Box mt={2}>
+    <Box
+      sx={{
+        mt: 2
+      }}>
       <Typography variant="h2">Chronik</Typography>
       <Typography variant="h3">1958</Typography>
       <Typography gutterBottom>
@@ -609,5 +612,5 @@ export function Timeline() {
         Meisterschaften.
       </Typography>
     </Box>
-  )
+  );
 }

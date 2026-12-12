@@ -4,13 +4,19 @@ import { CaptionImage } from "../../../controls/CaptionImage"
 export function SummerBiathlon2023() {
   return (
     <Grid container spacing={2}>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography variant="h4" gutterBottom>
           Informationen rund um den Sommerbiathlon 2023
         </Typography>
       </Grid>
-      <Grid item xs={12} md={6}>
-        <Stack gap={2}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
+        <Stack sx={{
+          gap: 2
+        }}>
           <Card>
             <CardContent>
               <Typography variant="h6">Veranstaltungsort:</Typography>
@@ -117,9 +123,13 @@ export function SummerBiathlon2023() {
           </Card>
         </Stack>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <CaptionImage src="images/pages/events/2023/summer-biathlon/summer-biathlon-2023.jpg" />
       </Grid>
     </Grid>
-  )
+  );
 }

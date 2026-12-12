@@ -3,7 +3,9 @@ import { Royality } from "./Royality"
 
 export function HistoricRoyality() {
   return (
-    <Grid container mt={2} spacing={2}>
+    <Grid container spacing={2} sx={{
+      mt: 2
+    }}>
       <Royality
         year="2024"
         image={{
@@ -97,5 +99,5 @@ export function HistoricRoyality() {
         }}
       />
     </Grid>
-  )
+  );
 }

@@ -30,8 +30,16 @@ export function SummerHolidayProgram2023() {
         Ebenso erhielten sie Einblicke in die Techniken des Blasrohrschießens,
         bei dem Konzentration und Präzision gleichermaßen gefragt sind.
       </Typography>
-      <Box overflow="auto">
-        <Stack direction="row" gap={1} minWidth={800}>
+      <Box
+        sx={{
+          overflow: "auto"
+        }}>
+        <Stack
+          direction="row"
+          sx={{
+            gap: 1,
+            minWidth: 800
+          }}>
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6715.jpg" />
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6717.jpg" />
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6718.jpg" />
@@ -49,8 +57,16 @@ export function SummerHolidayProgram2023() {
         für Spannung und Nervenkitzel, sondern auch für eine Atmosphäre der des
         sportlichen Geistes.
       </Typography>
-      <Box overflow="auto">
-        <Stack direction="row" gap={1} minWidth={500}>
+      <Box
+        sx={{
+          overflow: "auto"
+        }}>
+        <Stack
+          direction="row"
+          sx={{
+            gap: 1,
+            minWidth: 500
+          }}>
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6719.jpg" />
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6720.jpg" />
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6723.jpg" />
@@ -74,5 +90,5 @@ export function SummerHolidayProgram2023() {
         einzuführen und ihnen eine sinnvolle Freizeitbeschäftigung zu bieten.
       </Typography>
     </>
-  )
+  );
 }

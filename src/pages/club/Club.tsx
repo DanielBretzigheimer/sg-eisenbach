@@ -8,9 +8,14 @@ export function Club() {
 
   return (
     <Grid container spacing={2}>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography variant="h2">Verein</Typography>
-        <Stack direction="row" gap={1} mb={2}>
+        <Stack
+          direction="row"
+          sx={{
+            gap: 1,
+            mb: 2
+          }}>
           <Link href="https://drive.google.com/file/d/1L8Xey6sd0iMmhM-MS_iOEmnOjOGGWKQO/view?usp=sharing">
             Satzung
           </Link>
@@ -39,7 +44,7 @@ export function Club() {
           secondKnight: "Sophie Horlebein",
         }}
       />
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Link onClick={() => nav(`/${RoutePath.Club}/historic-royality`)}>Vergangene Könige</Link>
       </Grid>
     </Grid>

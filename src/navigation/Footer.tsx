@@ -9,8 +9,15 @@ export function Footer() {
   const navigate = useNavigate()
 
   return (
-    <Box gap={2} sx={{ display: "flex" }} pb={2}>
-      <Stack flexGrow={1}>
+    <Box
+      sx={{
+        gap: 2,
+        display: "flex",
+        pb: 2
+      }}>
+      <Stack sx={{
+        flexGrow: 1
+      }}>
         <Typography variant="caption">
           © {new Date().getFullYear()} SG Eisenbach 1958 e.V.
         </Typography>
@@ -20,5 +27,5 @@ export function Footer() {
         Datenschutz
       </Link>
     </Box>
-  )
+  );
 }

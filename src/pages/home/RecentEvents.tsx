@@ -49,11 +49,16 @@ export function RecentEvents() {
 
       <Grid container spacing={3}>
         {recentEvents.map((event, index) => (
-          <Grid item xs={12} md={6} key={index}>
+          <Grid
+            key={index}
+            size={{
+              xs: 12,
+              md: 6
+            }}>
             <EventCard event={event} />
           </Grid>
         ))}
       </Grid>
     </Box>
-  )
+  );
 }

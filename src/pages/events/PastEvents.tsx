@@ -126,11 +126,17 @@ export function PastEvents() {
 
       <Grid container spacing={3}>
         {pastEvents.map((event, index) => (
-          <Grid item xs={12} md={6} lg={4} key={index}>
+          <Grid
+            key={index}
+            size={{
+              xs: 12,
+              md: 6,
+              lg: 4
+            }}>
             <EventCard event={event} />
           </Grid>
         ))}
       </Grid>
     </Box>
-  )
+  );
 }

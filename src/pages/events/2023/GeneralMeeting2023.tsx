@@ -3,7 +3,10 @@ import { CaptionImage } from "../../../controls/CaptionImage"
 
 export function GeneralMeeting2023() {
   return (
-    <Box mt={2}>
+    <Box
+      sx={{
+        mt: 2
+      }}>
       <Typography variant="h3" gutterBottom>
         Jahreshauptversammlung der Schützengesellschaft Eisenbach 2023
       </Typography>
@@ -26,5 +29,5 @@ export function GeneralMeeting2023() {
         schon zurückblicken.
       </Typography>
     </Box>
-  )
+  );
 }

@@ -27,8 +27,14 @@ export default function NavigationDrawer(props: NavigationDrawerProps) {
   return (
     <>
       <Drawer variant="temporary" open={props.open} onClose={props.onClose}>
-        <Stack direction="row" alignItems="center">
-          <Box width={70} padding={1}>
+        <Stack direction="row" sx={{
+          alignItems: "center"
+        }}>
+          <Box
+            sx={{
+              width: 70,
+              padding: 1
+            }}>
             <img className="invert-dark" src="images/logo.png" />
           </Box>
           <Typography variant="h5">SG Eisenbach</Typography>
@@ -48,5 +54,5 @@ export default function NavigationDrawer(props: NavigationDrawerProps) {
         </List>
       </Drawer>
     </>
-  )
+  );
 }

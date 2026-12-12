@@ -2,13 +2,19 @@ import { Box, Grid, Link, Typography } from "@mui/material"
 
 export function ShootingRange25Meter() {
   return (
-    <Grid container spacing={2} mt={2}>
-      <Grid item xs={12}>
+    <Grid container spacing={2} sx={{
+      mt: 2
+    }}>
+      <Grid size={12}>
         <Typography gutterBottom variant="h2">
           25 Meter Stand
         </Typography>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <Typography gutterBottom>
           Unser 25 Meter Stand befindet sich hinter unserem 10 Meter Stand. Er
           ist über einen separaten Eingang zugänglich. Der Stand kann zum
@@ -21,26 +27,35 @@ export function ShootingRange25Meter() {
           gewählte Zeit dem Schützen zugewandt und wird automatisch gedreht.
         </Typography>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 6
+        }}>
         <img src="images/pages/shooting-ranges/25-meter/range.jpg" />
         {/* TODO create gallery
         <img src="images/pages/shooting-ranges/25-meter/ranges.jpg" />
         <img src="images/pages/shooting-ranges/25-meter/range-with-binoculars.jpg" />
          */}
       </Grid>
-      <Grid item xs={12}>
-        <Box marginBottom={2} maxWidth="400px" margin="auto">
+      <Grid size={12}>
+        <Box
+          sx={{
+            marginBottom: 2,
+            maxWidth: "400px",
+            margin: "auto"
+          }}>
           <Link href="https://openresa.com/club/sge">
             <img src="images/pages/shooting-ranges/25-meter/range-booking.svg" />
           </Link>
         </Box>
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography gutterBottom variant="h3">
           Standplan
         </Typography>
         <img src="images/pages/shooting-ranges/25-meter/occupancy-plan.png" />
       </Grid>
     </Grid>
-  )
+  );
 }

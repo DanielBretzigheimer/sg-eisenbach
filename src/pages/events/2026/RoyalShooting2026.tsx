@@ -2,7 +2,9 @@ import { Stack, Typography, Box } from "@mui/material"
 
 export function RoyalShooting2026() {
   return (
-    <Stack gap={2}>
+    <Stack sx={{
+      gap: 2
+    }}>
       <Typography variant="h4">Königsschießen 2026</Typography>
       <Box>
         <Typography variant="h6" sx={{ fontWeight: "bold", marginBottom: 1 }}>
@@ -17,25 +19,25 @@ export function RoyalShooting2026() {
         <Typography variant="h6" sx={{ fontWeight: "bold", marginBottom: 1 }}>
           Preisschießen
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Das <strong>Preisschießen</strong> läuft von{" "}
           <strong>Dienstag, 27.10. bis Dienstag, 24.11.2026</strong>
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           <strong>dienstags, freitags und sonntags</strong> zu den normalen
           Trainingszeiten.
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Es wird bei LG und LP wie in den Vorjahren auf elektronische Scheiben
           geschossen. Passive Mitglieder können mit Luftgewehr oder Luftpistole
           aufgelegt in einer gesonderten Wertung schießen, wie bisher nach den
           Auflageregeln der Sportordnung.
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           In den Disziplinen LG, LP, SP und natürlich LG-Schüler und -Jugend
           kommen wie immer zahlreiche Preise zur Verteilung.
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Wie in den letzten Jahren kommt nur das jeweils beste Blattl in die
           Wertung. Das LP-Blattl wird mit einem Faktor umgerechnet und mit in
           die LG Wertung aufgenommen. Das heißt, dass LG/LP eine Wertungstabelle
@@ -47,7 +49,7 @@ export function RoyalShooting2026() {
         <Typography variant="h6" sx={{ fontWeight: "bold", marginBottom: 1 }}>
           Königsschießen auf den Adler
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Das traditionelle <strong>Königsschießen auf den Adler</strong> findet
           am
         </Typography>
@@ -56,7 +58,7 @@ export function RoyalShooting2026() {
             <strong>Samstag, den 21.11.2026 ab 14:00 Uhr</strong>
           </Typography>
         </Box>
-        <Typography paragraph sx={{ marginTop: 1 }}>
+        <Typography component="p" sx={{ marginTop: 1 }}>
           Beginnend mit der Jugend und um ca.15.00 Uhr startet die
           Schützenklasse. In diesem Rahmen wird auch der Robin Hood
           ausgeschossen.
@@ -66,7 +68,7 @@ export function RoyalShooting2026() {
         <Typography variant="h6" sx={{ fontWeight: "bold", marginBottom: 1 }}>
           Königsfeier
         </Typography>
-        <Typography paragraph>
+        <Typography component="p">
           Die <strong>Königsfeier</strong> mit Proklamation des Schützenkönigs
           und seiner beiden Ritter beginnt am
         </Typography>
@@ -78,14 +80,14 @@ export function RoyalShooting2026() {
             <strong>Sportheim Eisenbach</strong>
           </Typography>
         </Box>
-        <Typography paragraph sx={{ marginTop: 1 }}>
+        <Typography component="p" sx={{ marginTop: 1 }}>
           Alle Preise des Wettschießens werden im Laufe des Abends in der
           ermittelten Reihenfolge an die <strong>anwesenden</strong> Schützen
           verteilt.
         </Typography>
       </Box>
       <Box sx={{ padding: 2, marginTop: 2 }}>
-        <Typography paragraph>
+        <Typography component="p">
           Die Vorstandschaft freut sich auf Ihre Anwesenheit und eine rege
           Beteiligung an den Wettbewerben!
         </Typography>
@@ -97,5 +99,5 @@ export function RoyalShooting2026() {
         </Typography>
       </Box>
     </Stack>
-  )
+  );
 }

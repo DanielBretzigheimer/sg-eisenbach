@@ -4,7 +4,9 @@ import { Royality } from "../../club/Royality"
 
 export function RoyalShooting2023() {
   return (
-    <Stack gap={1.5}>
+    <Stack sx={{
+      gap: 1.5
+    }}>
       <Typography variant="h3">
         Ein majestätisches Fest der Schützengesellschaft Eisenbach:
         Königsschießen und Königsfeier 2023
@@ -87,5 +89,5 @@ export function RoyalShooting2023() {
         }}
       />
     </Stack>
-  )
+  );
 }

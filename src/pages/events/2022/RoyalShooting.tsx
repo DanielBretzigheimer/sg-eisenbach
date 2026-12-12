@@ -15,7 +15,10 @@ export function RoyalShooting2022() {
   ]
 
   return (
-    <Box mt={2}>
+    <Box
+      sx={{
+        mt: 2
+      }}>
       <Typography variant="h5" gutterBottom>
         Die Schützengesellschaft Eisenbach kürt ihren neuen Schützenkönig
       </Typography>
@@ -67,11 +70,16 @@ export function RoyalShooting2022() {
       </Typography>
       <Grid container>
         {supporter.map((s) => (
-          <Grid item xs={12} sm={6} md={4}>
+          <Grid
+            size={{
+              xs: 12,
+              sm: 6,
+              md: 4
+            }}>
             <Typography>{s}</Typography>
           </Grid>
         ))}
       </Grid>
     </Box>
-  )
+  );
 }

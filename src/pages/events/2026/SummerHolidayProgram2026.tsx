@@ -4,7 +4,9 @@ import { ImageCarousel } from "../../../controls/ImageCarousel"
 
 export function SummerHolidayProgram2026() {
   return (
-    <Stack gap={1.5}>
+    <Stack sx={{
+      gap: 1.5
+    }}>
       <CaptionImage
         src="images/pages/events/2026/summer-holiday-program/summer-holiday-program-cover-image.jpeg"
         title="Sommerferienspiele 2026 am Schützenhaus"
@@ -76,5 +78,5 @@ export function SummerHolidayProgram2026() {
         ]}
       />
     </Stack>
-  )
+  );
 }

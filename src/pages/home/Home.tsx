@@ -11,7 +11,10 @@ export function Home() {
 
   return (
     <>
-      <Box mt={2}>
+      <Box
+        sx={{
+          mt: 2
+        }}>
         <HomeAlert
           title="Beitragserhöhung ab 2027"
           content="An der letzten Jahreshauptversammlung wurde einstimmig beschlossen, den Mitgliedsbeitrag zu erhöhen. Der Mitgliedsbeitrag erhöht sich ab 2027 auf 50 €. Die Jugend ist von der Erhöhung ausgenommen."
@@ -22,9 +25,22 @@ export function Home() {
         />
       </Box>
 
-      <Box mt={2}>
-        <Grid container spacing={3} mt={1} mb={4}>
-          <Grid item xs={12} md={6}>
+      <Box
+        sx={{
+          mt: 2
+        }}>
+        <Grid
+          container
+          spacing={3}
+          sx={{
+            mt: 1,
+            mb: 4
+          }}>
+          <Grid
+            size={{
+              xs: 12,
+              md: 6
+            }}>
             <Typography
               variant="h5"
               sx={{ fontWeight: "bold", mb: 2 }}
@@ -60,7 +76,11 @@ export function Home() {
               gerne für Fragen zur Verfügung!
             </Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid
+            size={{
+              xs: 12,
+              md: 6
+            }}>
             <CaptionImage
               src="images/pages/home/cover.jpg"
               label="Schützenhaus"
@@ -94,5 +114,5 @@ export function Home() {
         />
       </Box>
     </>
-  )
+  );
 }

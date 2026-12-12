@@ -13,7 +13,10 @@ type TeamMember = {
 
 export function TeamDetails(props: TeamDetailProps) {
   return (
-    <Box mt={2}>
+    <Box
+      sx={{
+        mt: 2
+      }}>
       <Typography variant="h3" gutterBottom>
         {props.title}
       </Typography>
@@ -23,9 +26,12 @@ export function TeamDetails(props: TeamDetailProps) {
           {member.isLeader && " (MF)"}
         </Typography>
       ))}
-      <Box mt={4}>
+      <Box
+        sx={{
+          mt: 4
+        }}>
         <Link href={props.resultLink}>Ergebnisse</Link>
       </Box>
     </Box>
-  )
+  );
 }

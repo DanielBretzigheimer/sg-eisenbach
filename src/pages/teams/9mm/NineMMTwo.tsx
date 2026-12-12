@@ -11,9 +11,9 @@ export function NineMMTwo() {
         },
         { name: "Emin Acig" },
         { name: "Eugen Gerlein" },
-        { name: "Matthias Pollak" },
+        { name: "Tuba Dilan Acig" },
       ]}
-      resultLink="https://www.rwk-onlinemelder.de/online/listen/803?sel_group_id=69&sel_discipline_id=5&sel_class_id=32&showCombined=0"
+      resultLink="https://www.rwk-onlinemelder.de/online/listen/803?sel_group_id=74&sel_discipline_id=5&sel_class_id=21&showCombined=0"
     />
   )
 }

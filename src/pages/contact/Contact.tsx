@@ -19,12 +19,19 @@ export default function Contact() {
   const nav = useNavigate()
 
   return (
-    <Box mt={2}>
+    <Box
+      sx={{
+        mt: 2
+      }}>
       <Typography variant="h3" gutterBottom>
         Kontakt
       </Typography>
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6
+          }}>
           <Card>
             <CardContent>
               <Typography variant="h5">Öffnungszeiten</Typography>
@@ -51,7 +58,11 @@ export default function Contact() {
             </Table>
           </Card>
         </Grid>
-        <Grid item xs={12} md={6}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 6
+          }}>
           <Card>
             <CardActionArea
               onClick={() =>
@@ -83,9 +94,13 @@ export default function Contact() {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Grid container spacing={2}>
-            <Grid item xs={12} md={6}>
+            <Grid
+              size={{
+                xs: 12,
+                md: 6
+              }}>
               <Card>
                 <CardContent>
                   <Typography variant="h5">Vorstandschaft</Typography>
@@ -152,7 +167,11 @@ export default function Contact() {
                 </Table>
               </Card>
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid
+              size={{
+                xs: 12,
+                md: 6
+              }}>
               <CaptionImage
                 src="images/pages/contact/board.jpg"
                 label="Von links nach rechts: Daniel Bretzigheimer, Jochen Beez, Manuel Schott, Sandra Schott, Wolfgang Heß, Angela Hepp, Christian Otterstedt"
@@ -162,5 +181,5 @@ export default function Contact() {
         </Grid>
       </Grid>
     </Box>
-  )
+  );
 }
