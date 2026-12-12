@@ -1,115 +1,65 @@
-import { useNavigate } from "react-router-dom"
-import {
-  Grid,
-  List,
-  ListItemButton,
-  ListItemText,
-  Typography,
-} from "@mui/material"
-import { RoutePath } from "../../RoutePath"
-import { TeamCategory } from "./TeamCategory"
+import { useState } from "react"
+import { Box, Typography, useMediaQuery } from "@mui/material"
+import { teamCategories, type TeamSelection } from "./teamData"
+import { TeamsOverview } from "./TeamsOverview"
+import { DesktopTeamSelectionOverview } from "./DesktopTeamSelectionOverview"
+import { MobileTeamDrawer } from "./MobileTeamDrawer"
 
 export function Teams() {
-  const navigate = useNavigate()
+  const isMobile = useMediaQuery("(max-width:899.95px)")
+  const [expandedCategoryKey, setExpandedCategoryKey] = useState<string | null>(
+    null,
+  )
+  const [selectedTeam, setSelectedTeam] = useState<TeamSelection | null>(null)
+
+  function selectTeam(
+    categoryKey: string,
+    label: string,
+    detail: TeamSelection["detail"],
+  ) {
+    setExpandedCategoryKey(categoryKey)
+    setSelectedTeam({ categoryKey, label, detail })
+  }
+
+  function closeSelection() {
+    setSelectedTeam(null)
+    setExpandedCategoryKey(null)
+  }
 
   return (
-    <Grid container spacing={2} sx={{
-      mt: 2
-    }}>
-      <Grid size={12}>
-        <Typography variant="h2" sx={{
-          textAlign: "center"
-        }}>
+    <Box sx={{ py: { xs: 2, md: 4 } }}>
+      <Box sx={{ mb: 4 }}>
+        <Typography component="h1" variant="h3" sx={{ fontWeight: 700, mb: 1 }}>
           Mannschaften
         </Typography>
-      </Grid>
-      <TeamCategory
-        imageSrc="images/pages/teams/air-rifle.png"
-        title="Luftgewehr"
-      >
-        <List>
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/luftgewehr-1`)}
-          >
-            <ListItemText>Luftgewehr 1</ListItemText>
-          </ListItemButton>
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/luftgewehr-2`)}
-          >
-            <ListItemText>Luftgewehr 2</ListItemText>
-          </ListItemButton>
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/luftgewehr-3`)}
-          >
-            <ListItemText>Luftgewehr 3</ListItemText>
-          </ListItemButton>
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/luftgewehr-4`)}
-          >
-            <ListItemText>Luftgewehr 4</ListItemText>
-          </ListItemButton>
-        </List>
-      </TeamCategory>
-      <TeamCategory
-        imageSrc="images/pages/teams/air-pistol.png"
-        title="Luftpistole"
-      >
-        <List>
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/luftpistole-1`)}
-          >
-            <ListItemText>Luftpistole 1</ListItemText>
-          </ListItemButton>
-        </List>
-      </TeamCategory>
-      <TeamCategory
-        imageSrc="images/pages/teams/sport-pistol.png"
-        title="Sportpistole"
-      >
-        <List>
-          {/*<ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/sportpistole-1`)}
-          >
-            <ListItemText>Sportpistole 1</ListItemText>
-  </ListItemButton>*/}
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/sportpistole-2`)}
-          >
-            <ListItemText>Sportpistole 2</ListItemText>
-          </ListItemButton>
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/sportpistole-3`)}
-          >
-            <ListItemText>Sportpistole 3</ListItemText>
-          </ListItemButton>
-        </List>
-      </TeamCategory>
-      <TeamCategory
-        imageSrc="images/pages/teams/9mm.png"
-        title="Gebrauchspistole"
-      >
-        <List>
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/gebrauchspistole-1`)}
-          >
-            <ListItemText>Gebrauchspistole 1</ListItemText>
-          </ListItemButton>
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/gebrauchspistole-2`)}
-          >
-            <ListItemText>Gebrauchspistole 2</ListItemText>
-          </ListItemButton>
-        </List>
-      </TeamCategory>
-      {/*<TeamCategory imageSrc="images/pages/teams/bow.png" title="Bogen">
-        <List>
-          <ListItemButton
-            onClick={() => navigate(`/${RoutePath.Teams}/bogen-1`)}
-          >
-            <ListItemText>Bogen 1</ListItemText>
-          </ListItemButton>
-        </List>
-      </TeamCategory>*/}
-    </Grid>
-  );
+        <Typography color="text.secondary" sx={{ maxWidth: 720 }}>
+          Unsere aktuellen Mannschaften im Überblick.
+        </Typography>
+      </Box>
+
+      {isMobile ? (
+        <>
+          <TeamsOverview
+            categories={teamCategories}
+            onSelectTeam={selectTeam}
+          />
+          <MobileTeamDrawer
+            selectedTeam={selectedTeam}
+            onClose={closeSelection}
+          />
+        </>
+      ) : selectedTeam ? (
+        <DesktopTeamSelectionOverview
+          categories={teamCategories}
+          selectedTeam={selectedTeam}
+          expandedCategoryKey={expandedCategoryKey}
+          onExpandedCategoryChange={setExpandedCategoryKey}
+          onSelectTeam={selectTeam}
+          onClose={closeSelection}
+        />
+      ) : (
+        <TeamsOverview categories={teamCategories} onSelectTeam={selectTeam} />
+      )}
+    </Box>
+  )
 }

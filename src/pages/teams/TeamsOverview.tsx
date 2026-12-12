@@ -1,0 +1,49 @@
+import {
+  Grid,
+  List,
+  ListItemButton,
+  ListItemText,
+} from "@mui/material"
+import type { TeamCategoryData } from "./teamData"
+import { TeamCategory } from "./TeamCategory"
+
+type TeamsOverviewProps = {
+  categories: readonly TeamCategoryData[]
+  onSelectTeam: (
+    categoryKey: string,
+    label: string,
+    detail: TeamCategoryData["teams"][number]["detail"],
+  ) => void
+}
+
+export function TeamsOverview(props: TeamsOverviewProps) {
+  return (
+    <Grid container spacing={3}>
+      {props.categories.map((category) => (
+        <TeamCategory
+          key={category.key}
+          imageSrc={category.imageSrc}
+          title={category.title}
+        >
+          <List disablePadding>
+            {category.teams.map((team) => (
+              <ListItemButton
+                key={team.label}
+                onClick={() =>
+                  props.onSelectTeam(
+                    category.key,
+                    team.label,
+                    team.detail,
+                  )
+                }
+                sx={{ py: 1.25 }}
+              >
+                <ListItemText primary={team.label} />
+              </ListItemButton>
+            ))}
+          </List>
+        </TeamCategory>
+      ))}
+    </Grid>
+  )
+}
