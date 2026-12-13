@@ -94,20 +94,19 @@ export function Club() {
 
       <Royality
         image={{
-          src: "images/pages/events/2025/royal-shooting/royal-family.jpg",
-          caption:
-            "v. Links: 1 .SM W. Heß, 2. Ritter C. Otterstedt, Königin A. Pamp-Janson, 1. Ritter A. Hepp, 2. Jugendritter S. Horlebein, Jugendkönig N. Berger, 1. Jugendritter A. Graf",
+          src: "images/pages/events/2026/royal-shooting/royal-family.png",
+          caption: "Königshaus 2026",
         }}
-        year="2025"
+        year="2026"
         adult={{
-          king: "Anke Pamp Janson",
-          firstKnight: "Angela Hepp",
-          secondKnight: "Christian Otterstedt",
+          king: "Fabian Vad",
+          firstKnight: "Ralf Horlebein",
+          secondKnight: "Manuel Schott",
         }}
         youth={{
-          king: "Nilo Berger",
-          firstKnight: "Amelie Graf",
-          secondKnight: "Sophie Horlebein",
+          king: "Sophie-Marie Kaiser",
+          firstKnight: "Nilo Berger",
+          secondKnight: "Ella Vad",
         }}
       />
       <Box sx={{ mt: 4 }}>
