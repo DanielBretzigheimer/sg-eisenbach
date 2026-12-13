@@ -1,4 +1,5 @@
-import { Box, Typography, Alert } from "@mui/material"
+import { Alert, AlertTitle, Box, Card, CardContent, Link, Typography } from "@mui/material"
+import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined"
 import { RoutePath } from "../../RoutePath"
 import { useNavigate } from "react-router-dom"
 
@@ -6,22 +7,30 @@ export function MembershipFeeIncrease() {
   const nav = useNavigate()
 
   return (
-    <Box
-      sx={{
-        mt: 2,
-        mb: 4
-      }}>
-      <Typography variant="h4" sx={{ fontWeight: "bold", mb: 3 }}>
+    <Box sx={{ py: { xs: 2, md: 4 } }}>
+      <Link
+        component="button"
+        type="button"
+        onClick={() => nav(`/${RoutePath.Club}/join`)}
+        underline="hover"
+        sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2 }}
+      >
+        <ArrowBackOutlinedIcon fontSize="small" />
+        Zur Aufnahme
+      </Link>
+      <Typography component="h1" variant="h3" sx={{ fontWeight: 700, mb: 3 }}>
         Beitragserhöhung ab 2027
       </Typography>
-      <Typography sx={{ mb: 1 }}>
-        <strong>Liebe Mitglieder,</strong>
-      </Typography>
-      <Typography gutterBottom>
-        an der letzten Jahreshauptversammlung wurde einstimmig beschlossen, den
-        Mitgliedsbeitrag zu erhöhen.
-      </Typography>
-      <Box sx={{ mb: 3, lineHeight: 1.8 }}>
+      <Card variant="outlined" sx={{ borderRadius: 3, mb: 3 }}>
+        <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+          <Typography sx={{ mb: 1, fontWeight: 700 }}>
+            Liebe Mitglieder,
+          </Typography>
+          <Typography gutterBottom>
+            an der letzten Jahreshauptversammlung wurde einstimmig beschlossen, den
+            Mitgliedsbeitrag zu erhöhen.
+          </Typography>
+          <Box sx={{ lineHeight: 1.8 }}>
         <Typography component="p">
           Daher möchten wir euch heute darüber informieren, dass sich der{" "}
           <strong>Mitgliedsbeitrag ab 2027 auf 50 € erhöht.</strong> (Abbuchung
@@ -59,8 +68,11 @@ export function MembershipFeeIncrease() {
           Bei Fragen zur Beitragserhöhung könnt ihr euch jederzeit gerne an uns
           wenden.
         </Typography>
-      </Box>
-      <Alert severity="success" sx={{ mt: 3 }}>
+          </Box>
+        </CardContent>
+      </Card>
+      <Alert severity="success" variant="outlined" sx={{ borderRadius: 3 }}>
+        <AlertTitle>Weitere Informationen</AlertTitle>
         <Typography variant="body2">
           Weitere Informationen zu den aktuellen Mitgliedsbeiträgen finden Sie
           auf unserer{" "}

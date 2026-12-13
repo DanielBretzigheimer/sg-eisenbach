@@ -1,11 +1,27 @@
-import { Grid } from "@mui/material"
+import { useNavigate } from "react-router-dom"
+import { Box, Link, Typography } from "@mui/material"
+import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined"
+import { RoutePath } from "../../RoutePath"
 import { Royality } from "./Royality"
 
 export function HistoricRoyality() {
+  const nav = useNavigate()
+
   return (
-    <Grid container spacing={2} sx={{
-      mt: 2
-    }}>
+    <Box sx={{ py: { xs: 2, md: 4 } }}>
+      <Link
+        component="button"
+        type="button"
+        onClick={() => nav(`/${RoutePath.Club}`)}
+        underline="hover"
+        sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2 }}
+      >
+        <ArrowBackOutlinedIcon fontSize="small" />
+        Zurück zum Verein
+      </Link>
+      <Typography component="h1" variant="h3" sx={{ fontWeight: 700, mb: 3 }}>
+        Vergangene Könige
+      </Typography>
       <Royality
         year="2024"
         image={{
@@ -98,6 +114,6 @@ export function HistoricRoyality() {
           secondKnight: "Antonia Hofmann",
         }}
       />
-    </Grid>
+    </Box>
   );
 }

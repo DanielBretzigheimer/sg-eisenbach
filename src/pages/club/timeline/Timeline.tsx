@@ -1,12 +1,33 @@
-import { Box, Typography } from "@mui/material"
+import { useNavigate } from "react-router-dom"
+import { Box, Card, CardContent, Link, Typography } from "@mui/material"
+import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined"
+import { RoutePath } from "../../../RoutePath"
 
 export function Timeline() {
+  const nav = useNavigate()
+
   return (
-    <Box
-      sx={{
-        mt: 2
-      }}>
-      <Typography variant="h2">Chronik</Typography>
+    <Box sx={{ py: { xs: 2, md: 4 } }}>
+      <Link
+        component="button"
+        type="button"
+        onClick={() => nav(`/${RoutePath.Club}`)}
+        underline="hover"
+        sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, mb: 2 }}
+      >
+        <ArrowBackOutlinedIcon fontSize="small" />
+        Zurück zum Verein
+      </Link>
+      <Typography component="h1" variant="h3" sx={{ fontWeight: 700, mb: 3 }}>
+        Chronik
+      </Typography>
+      <Card variant="outlined" sx={{ borderRadius: 3 }}>
+        <CardContent sx={{ p: { xs: 3, md: 4 }, "& .MuiTypography-h3": {
+          mt: 4,
+          mb: 1.5,
+          fontWeight: 700,
+          fontSize: { xs: "1.75rem", md: "2.125rem" },
+        } }}>
       <Typography variant="h3">1958</Typography>
       <Typography gutterBottom>
         Den Anfang machten 22 am Schießsport interessierte Bürger unserer
@@ -611,6 +632,8 @@ export function Timeline() {
         Rücker schaffte in diesem Jahr den Sprung auf die Deutschen
         Meisterschaften.
       </Typography>
+        </CardContent>
+      </Card>
     </Box>
   );
 }
