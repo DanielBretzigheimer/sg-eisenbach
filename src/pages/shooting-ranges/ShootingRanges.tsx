@@ -1,63 +1,38 @@
-import { Grid, Typography } from "@mui/material"
+import { Box, Grid, Typography } from "@mui/material"
 import { ShootingRangePreview } from "./ShootingRangePreview"
 
 export function ShootingRanges() {
   return (
-    <Grid container spacing={2} sx={{
-      mt: 2
-    }}>
-      <Grid size={12}>
-        <Typography variant="h2" sx={{
-          textAlign: "center"
-        }}>
+    <Box sx={{ py: { xs: 2, md: 4 } }}>
+      <Box sx={{ mb: 4 }}>
+        <Typography component="h1" variant="h3" sx={{ fontWeight: 700, mb: 1 }}>
           Schießstände
         </Typography>
-      </Grid>
-      <Grid
-        size={{
-          xs: 12,
-          sm: 6,
-          md: 3
-        }}>
+        <Typography color="text.secondary" sx={{ maxWidth: 720 }}>
+          Unsere Anlagen für Luftdruckwaffen, Feuerwaffen und Bogensport im
+          Überblick.
+        </Typography>
+      </Box>
+
+      <Grid container spacing={3}>
         <ShootingRangePreview
           url="10-meter"
           name="10 Meter Stand"
           imageName="10m"
           details={["Luftgewehr", "Luftpistole", "Lichtgewehr"]}
         />
-      </Grid>
-      <Grid
-        size={{
-          xs: 12,
-          sm: 6,
-          md: 3
-        }}>
         <ShootingRangePreview
           url="25-meter"
           name="25 Meter Stand"
           imageName="25m"
           details={["Sportpistole", "Gebrauchspistole", "Vorderlader"]}
         />
-      </Grid>
-      <Grid
-        size={{
-          xs: 12,
-          sm: 6,
-          md: 3
-        }}>
         <ShootingRangePreview
           url="50-meter"
           name="50 Meter Stand"
           imageName="50m"
           details={["KK-Gewehr"]}
         />
-      </Grid>
-      <Grid
-        size={{
-          xs: 12,
-          sm: 6,
-          md: 3
-        }}>
         <ShootingRangePreview
           url="bow"
           name="Bogenplatz/-halle"
@@ -65,6 +40,6 @@ export function ShootingRanges() {
           details={["Langbogen", "Recurvebogen", "Blankbogen"]}
         />
       </Grid>
-    </Grid>
-  );
+    </Box>
+  )
 }
