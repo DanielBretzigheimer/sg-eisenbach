@@ -54,8 +54,7 @@ export function ShootingRangePreview(props: {
             sx={{
               height: 190,
               objectFit: "contain",
-              p: 2,
-              bgcolor: "action.hover",
+              p: 0,
             }}
           />
           <Divider />
