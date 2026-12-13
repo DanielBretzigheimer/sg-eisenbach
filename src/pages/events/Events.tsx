@@ -2,14 +2,11 @@ import {
   Box,
   Card,
   CardContent,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
+  Chip,
+  Stack,
   Typography,
 } from "@mui/material"
-import { Link } from "react-router-dom"
+import EventAvailableOutlinedIcon from "@mui/icons-material/EventAvailableOutlined"
 import { PastEvents } from "./PastEvents"
 
 type Event = {
@@ -23,61 +20,93 @@ export function Events() {
   const events: Event[] = []
 
   return (
-    <Box
-      sx={{
-        mt: 2,
-      }}
-    >
-      <Card>
-        <CardContent>
-          <Typography variant="h5">Termine</Typography>
+    <Box sx={{ py: { xs: 2, md: 4 } }}>
+      <Box sx={{ mb: 4 }}>
+        <Typography component="h1" variant="h3" sx={{ fontWeight: 700, mb: 1 }}>
+          Veranstaltungen
+        </Typography>
+        <Typography color="text.secondary" sx={{ maxWidth: 720 }}>
+          Aktuelle Termine und Veranstaltungen der Schützengesellschaft
+          Eisenbach 1958 e.V.
+        </Typography>
+      </Box>
+
+      <Card
+        variant="outlined"
+        sx={{
+          borderRadius: 3,
+          overflow: "hidden",
+          mb: { xs: 5, md: 7 },
+        }}
+      >
+        <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+          <Stack
+            direction="row"
+            spacing={1.5}
+            sx={{ alignItems: "center", mb: 3 }}
+          >
+            <Box
+              sx={{
+                width: 44,
+                height: 44,
+                borderRadius: 2,
+                display: "grid",
+                placeItems: "center",
+                bgcolor: "primary.main",
+                color: "primary.contrastText",
+              }}
+            >
+              <EventAvailableOutlinedIcon />
+            </Box>
+            <Typography component="h2" variant="h5" sx={{ fontWeight: 700 }}>
+              Aktuelle Termine
+            </Typography>
+          </Stack>
+
+          {events.length === 0 ? (
+            <Box
+              sx={{
+                minHeight: 180,
+                borderRadius: 2,
+                border: 1,
+                borderColor: "divider",
+                bgcolor: "action.hover",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                textAlign: "center",
+                px: 3,
+              }}
+            >
+              <Chip
+                label="Aktuell keine Einträge"
+                variant="outlined"
+                sx={{ mb: 1.5 }}
+              />
+              <Typography color="text.secondary">
+                Neue Termine werden hier angezeigt, sobald sie feststehen.
+              </Typography>
+            </Box>
+          ) : (
+            events.map((event) => (
+              <Card
+                key={event.title}
+                variant="outlined"
+                sx={{ borderRadius: 2, mb: 1 }}
+              >
+                <CardContent>
+                  <Typography sx={{ fontWeight: 700 }}>
+                    {event.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {event.date} {event.time && `– ${event.time}`}
+                  </Typography>
+                </CardContent>
+              </Card>
+            ))
+          )}
         </CardContent>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell>Datum</TableCell>
-              <TableCell>Zeit</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {events.map((e) => (
-              <TableRow key={e.title}>
-                <TableCell>
-                  {e.route ? (
-                    <Link
-                      to={e.route}
-                      style={{ textDecoration: "none", color: "inherit" }}
-                    >
-                      <Typography
-                        sx={{
-                          color: "primary.main",
-                          cursor: "pointer",
-                          "&:hover": {
-                            textDecoration: "underline",
-                          },
-                        }}
-                      >
-                        {e.title}
-                      </Typography>
-                    </Link>
-                  ) : (
-                    e.title
-                  )}
-                </TableCell>
-                <TableCell>{e.date}</TableCell>
-                <TableCell>{e.time}</TableCell>
-              </TableRow>
-            ))}
-            {events.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={3} align="center">
-                  Keine Einträge vorhanden
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
       </Card>
       <PastEvents />
     </Box>

@@ -1,5 +1,4 @@
 import { Box, Grid, Typography } from "@mui/material"
-import CalendarTodayIcon from "@mui/icons-material/CalendarToday"
 import { EventCard } from "../../controls/EventCard"
 import { RoutePath } from "../../RoutePath"
 
@@ -110,18 +109,13 @@ export function PastEvents() {
   ]
 
   return (
-    <Box sx={{ my: 4 }}>
+    <Box>
       <Typography
-        variant="h5"
-        sx={{
-          fontWeight: "bold",
-          mb: 3,
-          display: "flex",
-          alignItems: "center",
-          gap: 1,
-        }}
+        component="h2"
+        variant="h4"
+        sx={{ fontWeight: 700, mb: 2.5 }}
       >
-        <CalendarTodayIcon /> Vergangene Veranstaltungen
+        Vergangene Veranstaltungen
       </Typography>
 
       <Grid container spacing={3}>
