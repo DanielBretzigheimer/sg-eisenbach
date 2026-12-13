@@ -19,6 +19,10 @@ export function HomeAlert(props: HomeAlertProps) {
   return (
     <Alert
       severity="info"
+      variant="outlined"
+      sx={{
+        borderRadius: 3,
+      }}
       action={
         <Button
           color="inherit"

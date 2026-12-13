@@ -1,4 +1,4 @@
-import { Box, Grid, Typography, Divider } from "@mui/material"
+import { Box, Grid, Typography } from "@mui/material"
 import { EventCard } from "../../controls/EventCard"
 import { RoutePath } from "../../RoutePath"
 
@@ -33,18 +33,13 @@ export function RecentEvents() {
   ]
 
   return (
-    <Box sx={{ my: 4 }}>
-      <Divider sx={{ my: 3 }} />
+    <Box>
       <Typography
-        variant="h5"
-        sx={{
-          fontWeight: "bold",
-          mb: 3,
-          display: "flex",
-          alignItems: "center",
-        }}
+        component="h2"
+        variant="h4"
+        sx={{ fontWeight: 700, mb: 2.5 }}
       >
-        🎯 Aktuelle Veranstaltungen
+        Aktuelle Veranstaltungen
       </Typography>
 
       <Grid container spacing={3}>

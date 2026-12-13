@@ -30,7 +30,7 @@ export function CaptionImage(props: LabelImageProps) {
               bottom: 0,
             }}
           >
-            <Typography color="white" variant="h5" sx={{ fontWeight: 500 }}>
+            <Typography variant="h5" sx={{ fontWeight: 500, color: "#fff" }}>
               {props.title}
             </Typography>
           </Box>
@@ -51,10 +51,9 @@ export function CaptionImage(props: LabelImageProps) {
               p: 1,
               pt: 2,
               bottom: 0,
-              color: "white",
             }}
           >
-            <Typography color="white" variant="caption">
+            <Typography variant="caption" sx={{ color: "#fff" }}>
               {props.label}
             </Typography>
           </Box>

@@ -68,7 +68,7 @@ export function ImageCarousel(props: ImageCarouselProps) {
         justifyContent: "center",
         alignItems: "center",
         width: "100%",
-        height: "50vh",
+        height: { xs: 360, md: 520 },
         backgroundColor: "transparent",
         overflow: "hidden",
         position: "relative"

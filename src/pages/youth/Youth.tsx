@@ -328,8 +328,9 @@ export function Youth() {
                   alt={leader.name}
                   sx={{
                     height: { xs: 280, sm: 320, md: 300 },
-                    objectFit: "cover",
+                    objectFit: "contain",
                     objectPosition: "center top",
+                    bgcolor: "action.hover",
                   }}
                 />
                 <CardContent>

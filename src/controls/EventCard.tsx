@@ -24,8 +24,11 @@ export function EventCard({ event }: EventCardProps) {
 
   return (
     <Card
+      variant="outlined"
       sx={{
         height: "100%",
+        borderRadius: 3,
+        overflow: "hidden",
         display: "flex",
         flexDirection: "column",
         transition: "all 0.3s ease",
