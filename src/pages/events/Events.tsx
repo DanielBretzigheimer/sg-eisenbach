@@ -17,7 +17,13 @@ type Event = {
 }
 
 export function Events() {
-  const events: Event[] = []
+  const events: Event[] = [
+    {
+      title: "Neujahrsschießen",
+      date: "01.01.2026",
+      time: "10:00 Uhr",
+    },
+  ]
 
   return (
     <Box sx={{ py: { xs: 2, md: 4 } }}>
