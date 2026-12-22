@@ -43,6 +43,11 @@ export function Events() {
       date: "11.06.2027",
       time: "",
     },
+    {
+      title: "Eisenbach sucht den Robin Hardt",
+      date: "26.06.2027",
+      time: "ab 15:00 Uhr",
+    },
   ]
 
   return (
