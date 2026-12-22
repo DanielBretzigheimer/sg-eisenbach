@@ -21,7 +21,12 @@ export function Events() {
     {
       title: "Neujahrsschießen",
       date: "01.01.2026",
-      time: "10:00 Uhr",
+      time: "09:30 Uhr",
+    },
+    {
+      title: "Jahreshauptversammlung",
+      date: "27.02.2027",
+      time: "15:00 Uhr",
     },
   ]
 
