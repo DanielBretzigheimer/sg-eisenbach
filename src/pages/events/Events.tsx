@@ -63,6 +63,11 @@ export function Events() {
       date: "20.11.2027",
       time: "ab 14:00 Uhr",
     },
+    {
+      title: "Königsfeier",
+      date: "27.11.2027",
+      time: "19:00 Uhr",
+    },
   ]
 
   return (
