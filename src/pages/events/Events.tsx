@@ -20,8 +20,58 @@ export function Events() {
   const events: Event[] = [
     {
       title: "Neujahrsschießen",
-      date: "01.01.2026",
-      time: "10:00 Uhr",
+      date: "01.01.2027",
+      time: "09:30 Uhr",
+    },
+    {
+      title: "Jahreshauptversammlung",
+      date: "27.02.2027",
+      time: "15:00 Uhr",
+    },
+    {
+      title: "Gauschützentag",
+      date: "14.03.2027",
+      time: "ab 09:30 Uhr",
+    },
+    {
+      title: "Erbsensuppenessen",
+      date: "01.05.2027",
+      time: "ab 11:00 Uhr",
+    },
+    {
+      title: "Gaupokal und Königsschießen",
+      date: "04.05.2027 – 13.05.2027",
+      time: "",
+    },
+    {
+      title: "Kaufmannszug",
+      date: "11.06.2027",
+      time: "",
+    },
+    {
+      title: "Eisenbach sucht den Robin Hardt",
+      date: "26.06.2027",
+      time: "ab 15:00 Uhr",
+    },
+    {
+      title: "Altstadtfest Obernburg",
+      date: "01.08.2027",
+      time: "",
+    },
+    {
+      title: "Kerb Eisenbach",
+      date: "01.10.2027 – 03.10.2027",
+      time: "",
+    },
+    {
+      title: "Königsschießen",
+      date: "20.11.2027",
+      time: "ab 14:00 Uhr",
+    },
+    {
+      title: "Königsfeier",
+      date: "27.11.2027",
+      time: "19:00 Uhr",
     },
   ]
 
