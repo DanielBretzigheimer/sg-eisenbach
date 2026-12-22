@@ -48,6 +48,11 @@ export function Events() {
       date: "26.06.2027",
       time: "ab 15:00 Uhr",
     },
+    {
+      title: "Altstadtfest Obernburg",
+      date: "01.08.2027",
+      time: "",
+    },
   ]
 
   return (
