@@ -38,6 +38,11 @@ export function Events() {
       date: "01.05.2027",
       time: "ab 11:00 Uhr",
     },
+    {
+      title: "Kaufmannszug",
+      date: "11.06.2027",
+      time: "",
+    },
   ]
 
   return (
