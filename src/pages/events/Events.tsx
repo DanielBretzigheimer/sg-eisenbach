@@ -31,7 +31,7 @@ export function Events() {
     {
       title: "Gauschützentag",
       date: "14.03.2027",
-      time: "",
+      time: "ab 09:30 Uhr",
     },
     {
       title: "Erbsensuppenessen",
