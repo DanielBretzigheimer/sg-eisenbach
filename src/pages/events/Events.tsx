@@ -36,7 +36,7 @@ export function Events() {
     {
       title: "Erbsensuppenessen",
       date: "01.05.2027",
-      time: "",
+      time: "ab 11:00 Uhr",
     },
   ]
 
