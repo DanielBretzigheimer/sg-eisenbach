@@ -28,6 +28,16 @@ export function Events() {
       date: "27.02.2027",
       time: "15:00 Uhr",
     },
+    {
+      title: "Gauschützentag",
+      date: "14.03.2027",
+      time: "",
+    },
+    {
+      title: "Erbsensuppenessen",
+      date: "01.05.2027",
+      time: "",
+    },
   ]
 
   return (
