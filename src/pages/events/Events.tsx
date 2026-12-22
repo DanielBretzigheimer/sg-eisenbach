@@ -53,6 +53,11 @@ export function Events() {
       date: "01.08.2027",
       time: "",
     },
+    {
+      title: "Kerb Eisenbach",
+      date: "01.10.2027 – 03.10.2027",
+      time: "",
+    },
   ]
 
   return (
