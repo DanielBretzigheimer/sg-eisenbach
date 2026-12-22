@@ -20,7 +20,7 @@ export function Events() {
   const events: Event[] = [
     {
       title: "Neujahrsschießen",
-      date: "01.01.2026",
+      date: "01.01.2027",
       time: "09:30 Uhr",
     },
     {
