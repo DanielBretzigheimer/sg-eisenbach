@@ -58,6 +58,11 @@ export function Events() {
       date: "01.10.2027 – 03.10.2027",
       time: "",
     },
+    {
+      title: "Königsschießen",
+      date: "20.11.2027",
+      time: "ab 14:00 Uhr",
+    },
   ]
 
   return (
