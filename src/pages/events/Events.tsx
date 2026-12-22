@@ -39,6 +39,11 @@ export function Events() {
       time: "ab 11:00 Uhr",
     },
     {
+      title: "Gaupokal und Königsschießen",
+      date: "04.05.2027 – 13.05.2027",
+      time: "",
+    },
+    {
       title: "Kaufmannszug",
       date: "11.06.2027",
       time: "",
