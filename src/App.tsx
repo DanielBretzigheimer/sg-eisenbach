@@ -9,6 +9,7 @@ import "./App.css"
 import Container from "@mui/material/Container"
 import NavigationDrawer from "./navigation/NavigationDrawer"
 import { useEffect, useState } from "react"
+import { AuthProvider } from "./lib/auth"
 
 export default function App() {
   const prefersDarkMode = useMediaQuery("(prefers-color-scheme: dark)")
@@ -35,12 +36,14 @@ export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <TopBar onOpenNavigation={() => setNavOpen(true)} />
-      <NavigationDrawer open={navOpen} onClose={() => setNavOpen(false)} />
-      <Container>
-        <Main />
-        <Footer />
-      </Container>
+      <AuthProvider>
+        <TopBar onOpenNavigation={() => setNavOpen(true)} />
+        <NavigationDrawer open={navOpen} onClose={() => setNavOpen(false)} />
+        <Container>
+          <Main />
+          <Footer />
+        </Container>
+      </AuthProvider>
     </ThemeProvider>
   )
 }

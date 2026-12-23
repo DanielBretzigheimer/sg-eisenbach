@@ -42,6 +42,25 @@ import { SummerHolidayProgram2026 } from "./pages/events/2026/SummerHolidayProgr
 import { NineMMOne } from "./pages/teams/9mm/NineMMOne"
 import { NineMMTwo } from "./pages/teams/9mm/NineMMTwo"
 import { MembershipFeeIncrease } from "./pages/club/MembershipFeeIncrease"
+import { Login } from "./pages/auth/Login"
+import { Administration } from "./pages/admin/Administration"
+import { useAuth } from "./lib/auth"
+import { Alert, CircularProgress } from "@mui/material"
+
+function ProtectedAdministration() {
+  const { profile, loading } = useAuth()
+
+  if (loading) return <CircularProgress />
+  if (!profile) return <Navigate to={`/${RoutePath.Login}`} replace />
+  if (profile.role !== "admin") {
+    return (
+      <Alert severity="error" sx={{ mt: 4 }}>
+        Diese Seite ist nur für Administratoren verfügbar.
+      </Alert>
+    )
+  }
+  return <Administration />
+}
 
 export function AppRoutes() {
   return (
@@ -191,6 +210,11 @@ export function AppRoutes() {
         element={<DataProtection />}
       />
       <Route path={`/${RoutePath.Imprint}`} element={<Imprint />} />
+      <Route path={`/${RoutePath.Login}`} element={<Login />} />
+      <Route
+        path={`/${RoutePath.Administration}`}
+        element={<ProtectedAdministration />}
+      />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   )

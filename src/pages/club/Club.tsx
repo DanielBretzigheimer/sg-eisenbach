@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import {
+  Alert,
   Box,
   Card,
   CardActionArea,
@@ -13,11 +14,44 @@ import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined"
 import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined"
 import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined"
 import ArrowForwardOutlinedIcon from "@mui/icons-material/ArrowForwardOutlined"
+import { useEffect, useState } from "react"
 import { RoutePath } from "../../RoutePath";
 import { Royality } from "./Royality";
+import { fetchRoyaltyHouses, type RoyaltyHouseRow } from "../../lib/royalty";
+
+const fallbackRoyalty: RoyaltyHouseRow = {
+  id: 0,
+  created_at: "",
+  year: 2026,
+  image_src: "images/pages/events/2026/royal-shooting/royal-family.png",
+  image_caption: "Königshaus 2026",
+  adult_king: "Fabian Vad",
+  adult_first_knight: "Ralf Horlebein",
+  adult_second_knight: "Manuel Schott",
+  adult_robin_hood: null,
+  youth_king: "Sophie-Marie Kaiser",
+  youth_first_knight: "Nilo Berger",
+  youth_second_knight: "Ella Vad",
+}
 
 export function Club() {
   const nav = useNavigate();
+  const [royalty, setRoyalty] = useState<RoyaltyHouseRow>(fallbackRoyalty)
+  const [databaseError, setDatabaseError] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetchRoyaltyHouses()
+      .then((houses) => {
+        if (houses[0]) setRoyalty(houses[0])
+      })
+      .catch((error: unknown) => {
+        setDatabaseError(
+          error instanceof Error
+            ? error.message
+            : "Die Supabase-Daten konnten nicht geladen werden.",
+        )
+      })
+  }, [])
 
   return (
     <Box sx={{ py: { xs: 2, md: 4 } }}>
@@ -92,21 +126,28 @@ export function Club() {
         ))}
       </Grid>
 
+      {databaseError && (
+        <Alert severity="warning" sx={{ mb: 3, borderRadius: 2 }}>
+          Die Datenbank konnte nicht erreicht werden. Es werden lokale Inhalte angezeigt. ({databaseError})
+        </Alert>
+      )}
+
       <Royality
         image={{
-          src: "images/pages/events/2026/royal-shooting/royal-family.png",
-          caption: "Königshaus 2026",
+          src: royalty.image_src ?? fallbackRoyalty.image_src!,
+          caption: royalty.image_caption ?? `Königshaus ${royalty.year}`,
         }}
-        year="2026"
+        year={String(royalty.year)}
         adult={{
-          king: "Fabian Vad",
-          firstKnight: "Ralf Horlebein",
-          secondKnight: "Manuel Schott",
+          king: royalty.adult_king,
+          firstKnight: royalty.adult_first_knight,
+          secondKnight: royalty.adult_second_knight,
+          robinHood: royalty.adult_robin_hood ?? undefined,
         }}
         youth={{
-          king: "Sophie-Marie Kaiser",
-          firstKnight: "Nilo Berger",
-          secondKnight: "Ella Vad",
+          king: royalty.youth_king,
+          firstKnight: royalty.youth_first_knight,
+          secondKnight: royalty.youth_second_knight,
         }}
       />
       <Box sx={{ mt: 4 }}>

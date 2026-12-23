@@ -28,13 +28,17 @@ type RoyalityProps = {
 
 export function Royality(props: RoyalityProps) {
   return (
-    <Grid container spacing={3}>
+    <Grid container spacing={2}>
       <Grid size={12}>
-        <Typography component="h2" variant="h4" sx={{ fontWeight: 700, mb: 2.5 }}>
+        <Typography
+          component="h2"
+          variant="h4"
+          sx={{ fontWeight: 700, mb: 2.5 }}
+        >
           Königshaus {props.year}
         </Typography>
         {props.image && (
-          <Card variant="outlined" sx={{ borderRadius: 3, overflow: "hidden", mb: 3 }}>
+          <Card variant="outlined" sx={{ borderRadius: 3, overflow: "hidden" }}>
             <CardMedia
               component="img"
               image={props.image.src}
@@ -60,23 +64,39 @@ export function Royality(props: RoyalityProps) {
               Erwachsene
             </Typography>
             <Box sx={{ mb: 1.5 }}>
-              <Typography variant="overline" color="text.secondary">König</Typography>
-              <Typography sx={{ fontWeight: 700 }}>{props.adult.king}</Typography>
+              <Typography variant="overline" color="text.secondary">
+                König
+              </Typography>
+              <Typography sx={{ fontWeight: 700 }}>
+                {props.adult.king}
+              </Typography>
             </Box>
             <Box sx={{ mb: 1.5 }}>
-              <Typography variant="overline" color="text.secondary">1. Ritter</Typography>
-              <Typography sx={{ fontWeight: 700 }}>{props.adult.firstKnight}</Typography>
+              <Typography variant="overline" color="text.secondary">
+                1. Ritter
+              </Typography>
+              <Typography sx={{ fontWeight: 700 }}>
+                {props.adult.firstKnight}
+              </Typography>
             </Box>
             <Box sx={{ mb: 1.5 }}>
-              <Typography variant="overline" color="text.secondary">2. Ritter</Typography>
-              <Typography sx={{ fontWeight: 700 }}>{props.adult.secondKnight}</Typography>
+              <Typography variant="overline" color="text.secondary">
+                2. Ritter
+              </Typography>
+              <Typography sx={{ fontWeight: 700 }}>
+                {props.adult.secondKnight}
+              </Typography>
             </Box>
-        {props.adult.robinHood && (
-          <Box>
-            <Typography variant="overline" color="text.secondary">Robin Hood</Typography>
-            <Typography sx={{ fontWeight: 700 }}>{props.adult.robinHood}</Typography>
-          </Box>
-        )}
+            {props.adult.robinHood && (
+              <Box>
+                <Typography variant="overline" color="text.secondary">
+                  Robin Hood
+                </Typography>
+                <Typography sx={{ fontWeight: 700 }}>
+                  {props.adult.robinHood}
+                </Typography>
+              </Box>
+            )}
           </CardContent>
         </Card>
       </Grid>
@@ -87,20 +107,32 @@ export function Royality(props: RoyalityProps) {
               Jugend
             </Typography>
             <Box sx={{ mb: 1.5 }}>
-              <Typography variant="overline" color="text.secondary">König</Typography>
-              <Typography sx={{ fontWeight: 700 }}>{props.youth.king}</Typography>
+              <Typography variant="overline" color="text.secondary">
+                König
+              </Typography>
+              <Typography sx={{ fontWeight: 700 }}>
+                {props.youth.king}
+              </Typography>
             </Box>
             <Box sx={{ mb: 1.5 }}>
-              <Typography variant="overline" color="text.secondary">1. Ritter</Typography>
-              <Typography sx={{ fontWeight: 700 }}>{props.youth.firstKnight}</Typography>
+              <Typography variant="overline" color="text.secondary">
+                1. Ritter
+              </Typography>
+              <Typography sx={{ fontWeight: 700 }}>
+                {props.youth.firstKnight}
+              </Typography>
             </Box>
             <Box>
-              <Typography variant="overline" color="text.secondary">2. Ritter</Typography>
-              <Typography sx={{ fontWeight: 700 }}>{props.youth.secondKnight}</Typography>
+              <Typography variant="overline" color="text.secondary">
+                2. Ritter
+              </Typography>
+              <Typography sx={{ fontWeight: 700 }}>
+                {props.youth.secondKnight}
+              </Typography>
             </Box>
           </CardContent>
         </Card>
       </Grid>
     </Grid>
-  );
+  )
 }

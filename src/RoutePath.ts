@@ -9,4 +9,6 @@ export enum RoutePath {
   Links = "links",
   DataProtection = "datenschutz",
   Imprint = "impressum",
+  Login = "login",
+  Administration = "administration",
 }

@@ -1,0 +1,119 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  __InternalSupabase: {
+    PostgrestVersion: "17.2"
+  }
+  public: {
+    Tables: {
+      app_users: {
+        Row: {
+          birthday: string | null
+          created_at: string
+          firstname: string
+          id: string
+          lastname: string
+          mail: string | null
+          role: Database["public"]["Enums"]["app_user_role"]
+        }
+        Insert: {
+          birthday?: string | null
+          created_at?: string
+          firstname: string
+          id: string
+          lastname: string
+          mail?: string | null
+          role?: Database["public"]["Enums"]["app_user_role"]
+        }
+        Update: {
+          birthday?: string | null
+          created_at?: string
+          firstname?: string
+          id?: string
+          lastname?: string
+          mail?: string | null
+          role?: Database["public"]["Enums"]["app_user_role"]
+        }
+        Relationships: []
+      }
+      royalty_houses: {
+        Row: {
+          adult_first_knight: string
+          adult_king: string
+          adult_robin_hood: string | null
+          adult_second_knight: string
+          created_at: string
+          id: number
+          image_caption: string | null
+          image_src: string | null
+          year: number
+          youth_first_knight: string
+          youth_king: string
+          youth_second_knight: string
+        }
+        Insert: {
+          adult_first_knight: string
+          adult_king: string
+          adult_robin_hood?: string | null
+          adult_second_knight: string
+          created_at?: string
+          id?: number
+          image_caption?: string | null
+          image_src?: string | null
+          year: number
+          youth_first_knight: string
+          youth_king: string
+          youth_second_knight: string
+        }
+        Update: {
+          adult_first_knight?: string
+          adult_king?: string
+          adult_robin_hood?: string | null
+          adult_second_knight?: string
+          created_at?: string
+          id?: number
+          image_caption?: string | null
+          image_src?: string | null
+          year?: number
+          youth_first_knight?: string
+          youth_king?: string
+          youth_second_knight?: string
+        }
+        Relationships: []
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      is_app_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+    }
+    Enums: {
+      app_user_role: "member" | "reporter" | "admin"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+export type Tables<T extends keyof Database["public"]["Tables"]> =
+  Database["public"]["Tables"][T]["Row"]
+
+export type TablesInsert<T extends keyof Database["public"]["Tables"]> =
+  Database["public"]["Tables"][T]["Insert"]
+
+export type TablesUpdate<T extends keyof Database["public"]["Tables"]> =
+  Database["public"]["Tables"][T]["Update"]
+
+export type Enums<T extends keyof Database["public"]["Enums"]> =
+  Database["public"]["Enums"][T]
