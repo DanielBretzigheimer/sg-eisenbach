@@ -42,6 +42,36 @@ export type Database = {
         }
         Relationships: []
       }
+      club_events: {
+        Row: {
+          created_at: string
+          details: string
+          end_at: string | null
+          id: number
+          name: string
+          open_start: boolean
+          start_at: string
+        }
+        Insert: {
+          created_at?: string
+          details?: string
+          end_at?: string | null
+          id?: number
+          name: string
+          open_start?: boolean
+          start_at: string
+        }
+        Update: {
+          created_at?: string
+          details?: string
+          end_at?: string | null
+          id?: number
+          name?: string
+          open_start?: boolean
+          start_at?: string
+        }
+        Relationships: []
+      }
       royalty_houses: {
         Row: {
           adult_first_knight: string

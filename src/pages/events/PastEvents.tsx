@@ -10,8 +10,21 @@ type PastEvent = {
   path: string
 }
 
-export function PastEvents() {
+type PastEventsProps = {
+  limit?: number
+  showTitle?: boolean
+}
+
+export function PastEvents({ limit, showTitle = true }: PastEventsProps = {}) {
   const pastEvents: PastEvent[] = [
+    {
+      title: "Königsschießen 2026",
+      date: "21. November 2026",
+      description:
+        "Das Königsschießen und die Königsfeier des Jahres 2026 der Schützengesellschaft Eisenbach.",
+      image: "images/pages/events/2026/royal-shooting/royal-family.png",
+      path: `/${RoutePath.Events}/2026/royal-shooting`,
+    },
     {
       title: "Sommerferienspiele 2026",
       date: "2026",
@@ -108,29 +121,34 @@ export function PastEvents() {
     },
   ]
 
+  const visibleEvents = limit ? pastEvents.slice(0, limit) : pastEvents
+
   return (
     <Box>
-      <Typography
-        component="h2"
-        variant="h4"
-        sx={{ fontWeight: 700, mb: 2.5 }}
-      >
-        Vergangene Veranstaltungen
-      </Typography>
+      {showTitle && (
+        <Typography
+          component="h2"
+          variant="h4"
+          sx={{ fontWeight: 700, mb: 2.5 }}
+        >
+          Vergangene Veranstaltungen
+        </Typography>
+      )}
 
       <Grid container spacing={3}>
-        {pastEvents.map((event, index) => (
+        {visibleEvents.map((event, index) => (
           <Grid
             key={index}
             size={{
               xs: 12,
               md: 6,
-              lg: 4
-            }}>
+              lg: 4,
+            }}
+          >
             <EventCard event={event} />
           </Grid>
         ))}
       </Grid>
     </Box>
-  );
+  )
 }
