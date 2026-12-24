@@ -64,7 +64,11 @@ export function Login() {
         <Card variant="outlined" sx={{ borderRadius: 3 }}>
           <CardContent sx={{ p: { xs: 3, md: 4 } }}>
             <Typography sx={{ mb: 2 }}>
-              Angemeldet als <strong>{profile.firstname} {profile.lastname}</strong>.
+              Angemeldet als{" "}
+              <strong>
+                {profile.firstname} {profile.lastname}
+              </strong>
+              .
             </Typography>
             {profile.role === "admin" && (
               <Button
@@ -75,10 +79,7 @@ export function Login() {
                 Administration öffnen
               </Button>
             )}
-            <Button
-              variant="outlined"
-              onClick={() => void signOut()}
-            >
+            <Button variant="outlined" onClick={() => void signOut()}>
               Abmelden
             </Button>
           </CardContent>
@@ -119,11 +120,7 @@ export function Login() {
                 required
                 fullWidth
               />
-              <Button
-                type="submit"
-                variant="contained"
-                disabled={submitting}
-              >
+              <Button type="submit" variant="contained" disabled={submitting}>
                 {submitting ? "Anmeldung läuft..." : "Anmelden"}
               </Button>
             </Stack>

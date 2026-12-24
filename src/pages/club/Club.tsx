@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom"
 import {
   Alert,
   Box,
@@ -8,16 +8,16 @@ import {
   Link,
   Stack,
   Typography,
-} from "@mui/material";
+} from "@mui/material"
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined"
 import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined"
 import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined"
 import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined"
 import ArrowForwardOutlinedIcon from "@mui/icons-material/ArrowForwardOutlined"
 import { useEffect, useState } from "react"
-import { RoutePath } from "../../RoutePath";
-import { Royality } from "./Royality";
-import { fetchRoyaltyHouses, type RoyaltyHouseRow } from "../../lib/royalty";
+import { RoutePath } from "../../RoutePath"
+import { Royality } from "./Royality"
+import { fetchRoyaltyHouses, type RoyaltyHouseRow } from "../../lib/royalty"
 
 const fallbackRoyalty: RoyaltyHouseRow = {
   id: 0,
@@ -35,7 +35,7 @@ const fallbackRoyalty: RoyaltyHouseRow = {
 }
 
 export function Club() {
-  const nav = useNavigate();
+  const nav = useNavigate()
   const [royalty, setRoyalty] = useState<RoyaltyHouseRow>(fallbackRoyalty)
   const [databaseError, setDatabaseError] = useState<string | null>(null)
 
@@ -70,11 +70,12 @@ export function Club() {
           {
             title: "Satzung",
             icon: <DescriptionOutlinedIcon />,
-            action: () => window.open(
-              "https://drive.google.com/file/d/1L8Xey6sd0iMmhM-MS_iOEmnOjOGGWKQO/view?usp=sharing",
-              "_blank",
-              "noopener,noreferrer",
-            ),
+            action: () =>
+              window.open(
+                "https://drive.google.com/file/d/1L8Xey6sd0iMmhM-MS_iOEmnOjOGGWKQO/view?usp=sharing",
+                "_blank",
+                "noopener,noreferrer",
+              ),
           },
           {
             title: "Aufnahme",
@@ -100,9 +101,17 @@ export function Club() {
               >
                 <Stack
                   direction="row"
-                  sx={{ alignItems: "center", justifyContent: "space-between", width: "100%" }}
+                  sx={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    width: "100%",
+                  }}
                 >
-                  <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                  <Stack
+                    direction="row"
+                    spacing={1.5}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Box
                       sx={{
                         width: 44,
@@ -116,7 +125,9 @@ export function Club() {
                     >
                       {item.icon}
                     </Box>
-                    <Typography sx={{ fontWeight: 700 }}>{item.title}</Typography>
+                    <Typography sx={{ fontWeight: 700 }}>
+                      {item.title}
+                    </Typography>
                   </Stack>
                   <ArrowForwardOutlinedIcon color="action" />
                 </Stack>
@@ -128,7 +139,8 @@ export function Club() {
 
       {databaseError && (
         <Alert severity="warning" sx={{ mb: 3, borderRadius: 2 }}>
-          Die Datenbank konnte nicht erreicht werden. Es werden lokale Inhalte angezeigt. ({databaseError})
+          Die Datenbank konnte nicht erreicht werden. Es werden lokale Inhalte
+          angezeigt. ({databaseError})
         </Alert>
       )}
 
@@ -163,5 +175,5 @@ export function Club() {
         </Link>
       </Box>
     </Box>
-  );
+  )
 }

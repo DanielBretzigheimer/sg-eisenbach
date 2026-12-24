@@ -5,8 +5,9 @@ export function GeneralMeeting2023() {
   return (
     <Box
       sx={{
-        mt: 2
-      }}>
+        mt: 2,
+      }}
+    >
       <Typography variant="h3" gutterBottom>
         Jahreshauptversammlung der Schützengesellschaft Eisenbach 2023
       </Typography>
@@ -29,5 +30,5 @@ export function GeneralMeeting2023() {
         schon zurückblicken.
       </Typography>
     </Box>
-  );
+  )
 }

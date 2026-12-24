@@ -8,14 +8,14 @@ import {
   IconButton,
   Slide,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material"
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined"
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined"
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined"
 import { TeamCategoryAccordionList } from "./TeamCategoryAccordionList"
-import type {
-  TeamCategoryData,
-  TeamSelection,
-} from "./teamData"
+import type { TeamCategoryData, TeamSelection } from "./teamData"
 
 type DesktopTeamSelectionOverviewProps = {
   categories: readonly TeamCategoryData[]
@@ -26,8 +26,13 @@ type DesktopTeamSelectionOverviewProps = {
     categoryKey: string,
     label: string,
     detail: TeamCategoryData["teams"][number]["detail"],
+    team?: TeamCategoryData["teams"][number]["team"],
   ) => void
   onClose: () => void
+  onAddTeam?: (categoryKey: string) => void
+  isAdmin?: boolean
+  onEditTeam?: (team: NonNullable<TeamSelection["team"]>) => void
+  onDeleteTeam?: (team: NonNullable<TeamSelection["team"]>) => void
 }
 
 export function DesktopTeamSelectionOverview(
@@ -43,7 +48,7 @@ export function DesktopTeamSelectionOverview(
   return (
     <Box
       sx={{
-        height: { md: "calc(100vh - 220px)" },
+        height: "100%",
         overflow: "hidden",
       }}
     >
@@ -58,32 +63,35 @@ export function DesktopTeamSelectionOverview(
                 key={expandedCategory.key}
                 variant="outlined"
                 sx={{
+                  height: "100%",
                   borderRadius: 3,
                   overflow: "hidden",
                 }}
               >
-                <CardMedia
-                  component="img"
-                  image={expandedCategory.imageSrc}
-                  alt={expandedCategory.title}
-                  sx={{
-                    height: 190,
-                    objectFit: "contain",
-                    p: 2,
-                  }}
-                />
                 <Box
                   sx={{
-                    height: expandedCategory ? "calc(100% - 190px)" : "100%",
+                    height: "100%",
                     overflowY: "auto",
                   }}
                 >
+                  <CardMedia
+                    component="img"
+                    image={expandedCategory.imageSrc}
+                    alt={expandedCategory.title}
+                    sx={{
+                      height: 190,
+                      objectFit: "contain",
+                      p: 2,
+                    }}
+                  />
                   <TeamCategoryAccordionList
                     categories={props.categories}
                     selectedTeam={props.selectedTeam}
                     expandedCategoryKey={props.expandedCategoryKey}
                     onExpandedCategoryChange={props.onExpandedCategoryChange}
                     onSelectTeam={props.onSelectTeam}
+                    onAddTeam={props.onAddTeam}
+                    isAdmin={props.isAdmin}
                   />
                 </Box>
               </Card>
@@ -98,13 +106,17 @@ export function DesktopTeamSelectionOverview(
             <Card
               variant="outlined"
               sx={{
+                height: "100%",
                 borderRadius: 3,
-                minHeight: 420,
-                position: "sticky",
-                top: 0,
               }}
             >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+              <CardContent
+                sx={{
+                  p: { xs: 3, md: 4 },
+                  height: "100%",
+                  overflowY: "auto",
+                }}
+              >
                 <Stack
                   direction="row"
                   sx={{
@@ -113,15 +125,56 @@ export function DesktopTeamSelectionOverview(
                     mb: 2,
                   }}
                 >
-                  <Typography component="h2" variant="h4" sx={{ fontWeight: 700 }}>
+                  <Typography
+                    component="h2"
+                    variant="h4"
+                    sx={{ fontWeight: 700 }}
+                  >
                     {props.selectedTeam.label}
                   </Typography>
-                  <IconButton
-                    aria-label="Mannschaftsdetails schließen"
-                    onClick={props.onClose}
+                  <Stack
+                    direction="row"
+                    spacing={0.5}
+                    sx={{ alignItems: "center" }}
                   >
-                    <CloseOutlinedIcon />
-                  </IconButton>
+                    {props.isAdmin &&
+                      props.selectedTeam.team &&
+                      props.onEditTeam && (
+                        <Tooltip title="Mannschaft bearbeiten">
+                          <IconButton
+                            size="small"
+                            onClick={() =>
+                              props.onEditTeam?.(props.selectedTeam.team!)
+                            }
+                            aria-label={`${props.selectedTeam.label} bearbeiten`}
+                          >
+                            <EditOutlinedIcon />
+                          </IconButton>
+                        </Tooltip>
+                      )}
+                    {props.isAdmin &&
+                      props.selectedTeam.team &&
+                      props.onDeleteTeam && (
+                        <Tooltip title="Mannschaft löschen">
+                          <IconButton
+                            size="small"
+                            color="error"
+                            onClick={() =>
+                              props.onDeleteTeam?.(props.selectedTeam.team!)
+                            }
+                            aria-label={`${props.selectedTeam.label} löschen`}
+                          >
+                            <DeleteOutlinedIcon />
+                          </IconButton>
+                        </Tooltip>
+                      )}
+                    <IconButton
+                      aria-label="Mannschaftsdetails schließen"
+                      onClick={props.onClose}
+                    >
+                      <CloseOutlinedIcon />
+                    </IconButton>
+                  </Stack>
                 </Stack>
                 <Box sx={{ "& h3": { display: "none" } }}>
                   {props.selectedTeam.detail}

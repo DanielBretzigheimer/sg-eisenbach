@@ -47,14 +47,25 @@ export function PrizeAndKingShooting() {
             ],
           },
         ].map((section) => (
-          <Grid key={section.title} size={{ xs: 12, md: section.title === "Königsfeier" ? 12 : 6 }}>
+          <Grid
+            key={section.title}
+            size={{ xs: 12, md: section.title === "Königsfeier" ? 12 : 6 }}
+          >
             <Card variant="outlined" sx={{ height: "100%", borderRadius: 3 }}>
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Typography component="h2" variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
+                <Typography
+                  component="h2"
+                  variant="h5"
+                  sx={{ fontWeight: 700, mb: 2 }}
+                >
                   {section.title}
                 </Typography>
                 {section.text.map((text) => (
-                  <Typography key={text} color="text.secondary" sx={{ mb: 1.5 }}>
+                  <Typography
+                    key={text}
+                    color="text.secondary"
+                    sx={{ mb: 1.5 }}
+                  >
                     {text}
                   </Typography>
                 ))}

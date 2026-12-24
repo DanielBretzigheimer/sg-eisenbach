@@ -71,8 +71,9 @@ export function ImageCarousel(props: ImageCarouselProps) {
         height: { xs: 360, md: 520 },
         backgroundColor: "transparent",
         overflow: "hidden",
-        position: "relative"
-      }}>
+        position: "relative",
+      }}
+    >
       <img
         src={currentImage.src}
         style={{
@@ -189,5 +190,5 @@ export function ImageCarousel(props: ImageCarouselProps) {
         ))}
       </Box>
     </Box>
-  );
+  )
 }

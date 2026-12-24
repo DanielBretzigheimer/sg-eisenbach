@@ -1,4 +1,12 @@
-import { Alert, AlertTitle, Box, Card, CardContent, Link, Typography } from "@mui/material"
+import {
+  Alert,
+  AlertTitle,
+  Box,
+  Card,
+  CardContent,
+  Link,
+  Typography,
+} from "@mui/material"
 import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined"
 import { RoutePath } from "../../RoutePath"
 import { useNavigate } from "react-router-dom"
@@ -27,47 +35,49 @@ export function MembershipFeeIncrease() {
             Liebe Mitglieder,
           </Typography>
           <Typography gutterBottom>
-            an der letzten Jahreshauptversammlung wurde einstimmig beschlossen, den
-            Mitgliedsbeitrag zu erhöhen.
+            an der letzten Jahreshauptversammlung wurde einstimmig beschlossen,
+            den Mitgliedsbeitrag zu erhöhen.
           </Typography>
           <Box sx={{ lineHeight: 1.8 }}>
-        <Typography component="p">
-          Daher möchten wir euch heute darüber informieren, dass sich der{" "}
-          <strong>Mitgliedsbeitrag ab 2027 auf 50 € erhöht.</strong> (Abbuchung
-          November 2026) Die Jugend ist von der Erhöhung ausgenommen.
-        </Typography>
-        <Typography component="p">
-          <strong>
-            Von diesem Beitrag werden 5 € direkt für unsere Jugendarbeit
-            verwendet.
-          </strong>{" "}
-          Damit möchten wir unsere jungen Mitglieder gezielt fördern und ihnen
-          auch in Zukunft attraktive Angebote und Möglichkeiten bieten.
-        </Typography>
-        <Typography component="p">
-          Die Beitragserhöhung ist notwendig, um gestiegene Kosten, wie z.B.
-          Abgabe an den BSSB und DSB, Energiekosten, usw. auszugleichen und
-          unsere Angebote und Leistungen weiterhin zuverlässig aufrechterhalten
-          zu können.
-        </Typography>
-        <Typography component="p">
-          Wir haben uns diese Entscheidung nicht leicht gemacht. Gleichzeitig
-          ist es uns wichtig, mit dem zusätzlichen Beitrag nicht nur unsere
-          laufenden Aufgaben zu sichern, sondern auch in die Zukunft des Vereins
-          zu investieren.
-        </Typography>
-        <Typography component="p">
-          Wir danken euch herzlich für eure Unterstützung, euer Verständnis und
-          eure Treue.
-        </Typography>
-        <Typography component="p">
-          Gemeinsam sorgen wir dafür, dass unser Verein auch für die nächste
-          Generation ein Ort der Gemeinschaft bleibt.
-        </Typography>
-        <Typography component="p">
-          Bei Fragen zur Beitragserhöhung könnt ihr euch jederzeit gerne an uns
-          wenden.
-        </Typography>
+            <Typography component="p">
+              Daher möchten wir euch heute darüber informieren, dass sich der{" "}
+              <strong>Mitgliedsbeitrag ab 2027 auf 50 € erhöht.</strong>{" "}
+              (Abbuchung November 2026) Die Jugend ist von der Erhöhung
+              ausgenommen.
+            </Typography>
+            <Typography component="p">
+              <strong>
+                Von diesem Beitrag werden 5 € direkt für unsere Jugendarbeit
+                verwendet.
+              </strong>{" "}
+              Damit möchten wir unsere jungen Mitglieder gezielt fördern und
+              ihnen auch in Zukunft attraktive Angebote und Möglichkeiten
+              bieten.
+            </Typography>
+            <Typography component="p">
+              Die Beitragserhöhung ist notwendig, um gestiegene Kosten, wie z.B.
+              Abgabe an den BSSB und DSB, Energiekosten, usw. auszugleichen und
+              unsere Angebote und Leistungen weiterhin zuverlässig
+              aufrechterhalten zu können.
+            </Typography>
+            <Typography component="p">
+              Wir haben uns diese Entscheidung nicht leicht gemacht.
+              Gleichzeitig ist es uns wichtig, mit dem zusätzlichen Beitrag
+              nicht nur unsere laufenden Aufgaben zu sichern, sondern auch in
+              die Zukunft des Vereins zu investieren.
+            </Typography>
+            <Typography component="p">
+              Wir danken euch herzlich für eure Unterstützung, euer Verständnis
+              und eure Treue.
+            </Typography>
+            <Typography component="p">
+              Gemeinsam sorgen wir dafür, dass unser Verein auch für die nächste
+              Generation ein Ort der Gemeinschaft bleibt.
+            </Typography>
+            <Typography component="p">
+              Bei Fragen zur Beitragserhöhung könnt ihr euch jederzeit gerne an
+              uns wenden.
+            </Typography>
           </Box>
         </CardContent>
       </Card>
@@ -93,5 +103,5 @@ export function MembershipFeeIncrease() {
         </Typography>
       </Alert>
     </Box>
-  );
+  )
 }

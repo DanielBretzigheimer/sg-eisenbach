@@ -1,11 +1,13 @@
-import { Stack, Typography } from "@mui/material";
-import { Royality } from "../../club/Royality";
+import { Stack, Typography } from "@mui/material"
+import { Royality } from "../../club/Royality"
 
 export function RoyalShooting2025() {
   return (
-    <Stack sx={{
-      gap: 1.5
-    }}>
+    <Stack
+      sx={{
+        gap: 1.5,
+      }}
+    >
       <Typography variant="h3">
         Die Schützengesellschaft Eisenbach kürt ihre neue Königsfamilie 2025
       </Typography>
@@ -28,5 +30,5 @@ export function RoyalShooting2025() {
         }}
       />
     </Stack>
-  );
+  )
 }

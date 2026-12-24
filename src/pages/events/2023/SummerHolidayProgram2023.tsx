@@ -32,14 +32,16 @@ export function SummerHolidayProgram2023() {
       </Typography>
       <Box
         sx={{
-          overflow: "auto"
-        }}>
+          overflow: "auto",
+        }}
+      >
         <Stack
           direction="row"
           sx={{
             gap: 1,
-            minWidth: 800
-          }}>
+            minWidth: 800,
+          }}
+        >
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6715.jpg" />
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6717.jpg" />
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6718.jpg" />
@@ -59,14 +61,16 @@ export function SummerHolidayProgram2023() {
       </Typography>
       <Box
         sx={{
-          overflow: "auto"
-        }}>
+          overflow: "auto",
+        }}
+      >
         <Stack
           direction="row"
           sx={{
             gap: 1,
-            minWidth: 500
-          }}>
+            minWidth: 500,
+          }}
+        >
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6719.jpg" />
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6720.jpg" />
           <CaptionImage src="images/pages/events/2023/summer-holiday-program/IMG_6723.jpg" />
@@ -90,5 +94,5 @@ export function SummerHolidayProgram2023() {
         einzuführen und ihnen eine sinnvolle Freizeitbeschäftigung zu bieten.
       </Typography>
     </>
-  );
+  )
 }

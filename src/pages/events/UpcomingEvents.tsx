@@ -48,9 +48,7 @@ function formatClubEvent(event: ClubEvent) {
     const endHasTime = hasTime(end)
 
     if (!startHasTime && !endHasTime) {
-      return startDate === endDate
-        ? startDate
-        : `${startDate} – ${endDate}`
+      return startDate === endDate ? startDate : `${startDate} – ${endDate}`
     }
 
     if (!startHasTime) {
@@ -141,7 +139,11 @@ export function UpcomingEvents({
           <Stack
             direction="row"
             spacing={1.5}
-            sx={{ alignItems: "center", justifyContent: "space-between", mb: 3 }}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 3,
+            }}
           >
             <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
               <Box
@@ -216,10 +218,15 @@ export function UpcomingEvents({
                   <Stack
                     direction="row"
                     spacing={1}
-                    sx={{ alignItems: "flex-start", justifyContent: "space-between" }}
+                    sx={{
+                      alignItems: "flex-start",
+                      justifyContent: "space-between",
+                    }}
                   >
                     <Box>
-                      <Typography sx={{ fontWeight: 700 }}>{event.name}</Typography>
+                      <Typography sx={{ fontWeight: 700 }}>
+                        {event.name}
+                      </Typography>
                       <Typography variant="body2" color="text.secondary">
                         {formatClubEvent(event)}
                       </Typography>

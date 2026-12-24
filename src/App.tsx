@@ -30,6 +30,13 @@ export default function App() {
           default: isDark ? "#121212" : "#f5f5f5",
         },
       },
+      components: {
+        MuiButton: {
+          defaultProps: {
+            variant: "outlined",
+          },
+        },
+      },
     })
   }
 

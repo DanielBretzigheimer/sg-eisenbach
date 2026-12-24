@@ -39,26 +39,42 @@ export function TrailShooting() {
           <Card variant="outlined" sx={{ height: "100%", borderRadius: 3 }}>
             <CardContent sx={{ p: { xs: 3, md: 4 } }}>
               <Typography gutterBottom>
-                „Ziel des Sportschießens ist es, mit seinem Sportgerät die Mitte der
-                Schießscheibe, durch Einklang von Körper und Geist, zu treffen.“
+                „Ziel des Sportschießens ist es, mit seinem Sportgerät die Mitte
+                der Schießscheibe, durch Einklang von Körper und Geist, zu
+                treffen.“
               </Typography>
               <Typography gutterBottom>
-                Dieses erfordert viel Disziplin, Übung und Training, sowohl körperlich
-                als auch mental.
+                Dieses erfordert viel Disziplin, Übung und Training, sowohl
+                körperlich als auch mental.
               </Typography>
               <Typography gutterBottom>
                 Ein unverbindliches Schnuppertraining ist jederzeit nach kurzer
-                Terminabsprache zu unseren Öffnungs- und Trainingszeiten möglich.
-                Wir führen euch gerne über unsere Anlage, welche folgende
-                Möglichkeiten bietet, um die <b>Faszination dieser olympischen
-                Sportart</b> selbst zu erfahren:
+                Terminabsprache zu unseren Öffnungs- und Trainingszeiten
+                möglich. Wir führen euch gerne über unsere Anlage, welche
+                folgende Möglichkeiten bietet, um die{" "}
+                <b>Faszination dieser olympischen Sportart</b> selbst zu
+                erfahren:
               </Typography>
               <ul>
-                <li>14 elektronische Stände (10 Meter) für Druckluftwaffen (Luftgewehr, Luftpistole).</li>
-                <li>1 elektronischer Stand (10 Meter) für Licht-/Laserpunktschießen (Gewehr).</li>
-                <li>4 elektronische Stände (50 Meter) für Kleinkalibergewehre.</li>
-                <li>5 Stände (25 Meter) für Klein- und Großkaliberpistolen mit einer Duellanlage.</li>
-                <li>Bogenplatz (10 bis 40 Meter) inkl. Flutlicht, im Winter in unserer Bogenhalle.</li>
+                <li>
+                  14 elektronische Stände (10 Meter) für Druckluftwaffen
+                  (Luftgewehr, Luftpistole).
+                </li>
+                <li>
+                  1 elektronischer Stand (10 Meter) für
+                  Licht-/Laserpunktschießen (Gewehr).
+                </li>
+                <li>
+                  4 elektronische Stände (50 Meter) für Kleinkalibergewehre.
+                </li>
+                <li>
+                  5 Stände (25 Meter) für Klein- und Großkaliberpistolen mit
+                  einer Duellanlage.
+                </li>
+                <li>
+                  Bogenplatz (10 bis 40 Meter) inkl. Flutlicht, im Winter in
+                  unserer Bogenhalle.
+                </li>
               </ul>
               <Typography gutterBottom>
                 Eine Einweisung in die Sicherheitsvorschriften und das gewählte
@@ -66,9 +82,9 @@ export function TrailShooting() {
               </Typography>
               <Typography>
                 Die Schützengesellschaft Eisenbach 1958 e.V. verfügt über eine
-                vielfältige Auswahl an Vereinswaffen für alle angebotenen Disziplinen,
-                um Gastschützen, Anfängern und Interessenten den Schießsport unter
-                fachkundiger Anleitung näherbringen zu können.
+                vielfältige Auswahl an Vereinswaffen für alle angebotenen
+                Disziplinen, um Gastschützen, Anfängern und Interessenten den
+                Schießsport unter fachkundiger Anleitung näherbringen zu können.
               </Typography>
             </CardContent>
           </Card>
@@ -76,14 +92,32 @@ export function TrailShooting() {
         <Grid size={{ xs: 12, md: 5 }}>
           <Card variant="outlined" sx={{ height: "100%", borderRadius: 3 }}>
             <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-              <Typography component="h2" variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
+              <Typography
+                component="h2"
+                variant="h5"
+                sx={{ fontWeight: 700, mb: 2 }}
+              >
                 Altersgrenzen und Regeln
               </Typography>
               <ul>
-                <li>Lichtpunktgewehr kann bei uns ab 6 Jahren geschossen werden.</li>
-                <li>Kinder ab 12 Jahre dürfen Druckluftwaffen bei Anwesenheit oder mit schriftlicher Erlaubnis eines Erziehungsberechtigten schießen.</li>
-                <li>Jugendliche ab 14 Jahre dürfen Kleinkaliberwaffen bei Anwesenheit oder mit schriftlicher Erlaubnis eines Erziehungsberechtigten schießen.</li>
-                <li>Ab 18 Jahren stehen alle vorhandenen Kaliber frei zur Verfügung. Der Einstieg erfolgt in der Regel über Druckluftwaffen.</li>
+                <li>
+                  Lichtpunktgewehr kann bei uns ab 6 Jahren geschossen werden.
+                </li>
+                <li>
+                  Kinder ab 12 Jahre dürfen Druckluftwaffen bei Anwesenheit oder
+                  mit schriftlicher Erlaubnis eines Erziehungsberechtigten
+                  schießen.
+                </li>
+                <li>
+                  Jugendliche ab 14 Jahre dürfen Kleinkaliberwaffen bei
+                  Anwesenheit oder mit schriftlicher Erlaubnis eines
+                  Erziehungsberechtigten schießen.
+                </li>
+                <li>
+                  Ab 18 Jahren stehen alle vorhandenen Kaliber frei zur
+                  Verfügung. Der Einstieg erfolgt in der Regel über
+                  Druckluftwaffen.
+                </li>
               </ul>
               <Typography color="text.secondary">
                 Ein Altersnachweis ist immer erforderlich.
@@ -93,9 +127,16 @@ export function TrailShooting() {
         </Grid>
       </Grid>
 
-      <Card variant="outlined" sx={{ borderRadius: 3, overflow: "hidden", mt: 3 }}>
+      <Card
+        variant="outlined"
+        sx={{ borderRadius: 3, overflow: "hidden", mt: 3 }}
+      >
         <CardContent sx={{ p: { xs: 2, md: 3 } }}>
-          <Typography component="h2" variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
+          <Typography
+            component="h2"
+            variant="h5"
+            sx={{ fontWeight: 700, mb: 2 }}
+          >
             Schieß-/Standgebühren
           </Typography>
           <Typography color="text.secondary" sx={{ mb: 2 }}>
@@ -138,21 +179,44 @@ export function TrailShooting() {
 
       <Card variant="outlined" sx={{ borderRadius: 3, mt: 3 }}>
         <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-          <Typography component="h2" variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
+          <Typography
+            component="h2"
+            variant="h5"
+            sx={{ fontWeight: 700, mb: 2 }}
+          >
             Ansprechpartner
           </Typography>
           <Grid container spacing={2}>
             {[
-              ["Christian Otterstedt", "Gesamtsportleiter", "sportleiter-gewehr@sg-eisenbach1958.de"],
-              ["Daniel Bretzigheimer", "Jugendleiter", "1.jl@sg-eisenbach1958.de"],
-              ["Jochen Beez", "Sportleiter Pistole", "sportleiter-pistole@sg-eisenbach1958.de"],
+              [
+                "Christian Otterstedt",
+                "Gesamtsportleiter",
+                "sportleiter-gewehr@sg-eisenbach1958.de",
+              ],
+              [
+                "Daniel Bretzigheimer",
+                "Jugendleiter",
+                "1.jl@sg-eisenbach1958.de",
+              ],
+              [
+                "Jochen Beez",
+                "Sportleiter Pistole",
+                "sportleiter-pistole@sg-eisenbach1958.de",
+              ],
               ["Manuel Schott", "Bogen", "info@sg-eisenbach1958.de"],
             ].map(([name, role, email]) => (
               <Grid key={email} size={{ xs: 12, sm: 6 }}>
-                <Card variant="outlined" sx={{ height: "100%", borderRadius: 2 }}>
+                <Card
+                  variant="outlined"
+                  sx={{ height: "100%", borderRadius: 2 }}
+                >
                   <CardContent>
                     <Typography sx={{ fontWeight: 700 }}>{name}</Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ mb: 1 }}
+                    >
                       {role}
                     </Typography>
                     <Link href={`mailto:${email}`}>E-Mail</Link>

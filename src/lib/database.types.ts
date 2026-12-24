@@ -72,6 +72,39 @@ export type Database = {
         }
         Relationships: []
       }
+      club_teams: {
+        Row: {
+          category_key: string
+          created_at: string
+          id: number
+          image_path: string | null
+          members: string[]
+          name: string
+          result_link: string
+          team_leader: string
+        }
+        Insert: {
+          category_key: string
+          created_at?: string
+          id?: number
+          image_path?: string | null
+          members?: string[]
+          name: string
+          result_link?: string
+          team_leader?: string
+        }
+        Update: {
+          category_key?: string
+          created_at?: string
+          id?: number
+          image_path?: string | null
+          members?: string[]
+          name?: string
+          result_link?: string
+          team_leader?: string
+        }
+        Relationships: []
+      }
       royalty_houses: {
         Row: {
           adult_first_knight: string

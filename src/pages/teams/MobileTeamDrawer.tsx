@@ -6,14 +6,20 @@ import {
   IconButton,
   Slide,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material"
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined"
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined"
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined"
 import type { TeamSelection } from "./teamData"
 
 type MobileTeamDrawerProps = {
   selectedTeam: TeamSelection | null
   onClose: () => void
+  isAdmin?: boolean
+  onEditTeam?: (team: NonNullable<TeamSelection["team"]>) => void
+  onDeleteTeam?: (team: NonNullable<TeamSelection["team"]>) => void
 }
 
 export function MobileTeamDrawer(props: MobileTeamDrawerProps) {
@@ -96,12 +102,51 @@ export function MobileTeamDrawer(props: MobileTeamDrawerProps) {
               <Typography component="h2" variant="h5" sx={{ fontWeight: 700 }}>
                 {props.selectedTeam.label}
               </Typography>
-              <IconButton
-                aria-label="Mannschaftsdetails schließen"
-                onClick={props.onClose}
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{ alignItems: "center" }}
               >
-                <CloseOutlinedIcon />
-              </IconButton>
+                {props.isAdmin &&
+                  props.selectedTeam.team &&
+                  props.onEditTeam && (
+                    <Tooltip title="Mannschaft bearbeiten">
+                      <IconButton
+                        size="small"
+                        onClick={() => {
+                          const team = props.selectedTeam?.team
+                          if (team) props.onEditTeam?.(team)
+                        }}
+                        aria-label={`${props.selectedTeam.label} bearbeiten`}
+                      >
+                        <EditOutlinedIcon />
+                      </IconButton>
+                    </Tooltip>
+                  )}
+                {props.isAdmin &&
+                  props.selectedTeam.team &&
+                  props.onDeleteTeam && (
+                    <Tooltip title="Mannschaft löschen">
+                      <IconButton
+                        size="small"
+                        color="error"
+                        onClick={() => {
+                          const team = props.selectedTeam?.team
+                          if (team) props.onDeleteTeam?.(team)
+                        }}
+                        aria-label={`${props.selectedTeam.label} löschen`}
+                      >
+                        <DeleteOutlinedIcon />
+                      </IconButton>
+                    </Tooltip>
+                  )}
+                <IconButton
+                  aria-label="Mannschaftsdetails schließen"
+                  onClick={props.onClose}
+                >
+                  <CloseOutlinedIcon />
+                </IconButton>
+              </Stack>
             </Stack>
             <Box sx={{ "& h3": { display: "none" } }}>
               {props.selectedTeam.detail}

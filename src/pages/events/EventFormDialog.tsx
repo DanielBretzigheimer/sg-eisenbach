@@ -86,10 +86,7 @@ export function EventFormDialog({
     }
 
     const result = event
-      ? await supabase
-          .from("club_events")
-          .update(payload)
-          .eq("id", event.id)
+      ? await supabase.from("club_events").update(payload).eq("id", event.id)
       : await supabase.from("club_events").insert(payload)
 
     setSaving(false)
@@ -137,7 +134,9 @@ export function EventFormDialog({
                 control={
                   <Switch
                     checked={openStart}
-                    onChange={(formEvent) => setOpenStart(formEvent.target.checked)}
+                    onChange={(formEvent) =>
+                      setOpenStart(formEvent.target.checked)
+                    }
                   />
                 }
                 label="Start ab Uhrzeit"

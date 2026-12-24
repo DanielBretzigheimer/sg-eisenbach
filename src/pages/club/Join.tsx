@@ -37,9 +37,9 @@ export function Join() {
         sx={{ borderRadius: 3, mb: 3, alignItems: "center" }}
       >
         <AlertTitle>Wichtiger Hinweis</AlertTitle>
-        Der Mitgliedsbeitrag erhöht sich <strong>ab 2027</strong>. Die Abrechnung
-        erfolgt im November 2026. Von den neuen Beiträgen werden 5 € direkt für
-        die Jugendarbeit verwendet.
+        Der Mitgliedsbeitrag erhöht sich <strong>ab 2027</strong>. Die
+        Abrechnung erfolgt im November 2026. Von den neuen Beiträgen werden 5 €
+        direkt für die Jugendarbeit verwendet.
         <Link
           component="button"
           type="button"
@@ -54,16 +54,28 @@ export function Join() {
         <Grid size={{ xs: 12, md: 6 }}>
           <Card variant="outlined" sx={{ height: "100%", borderRadius: 3 }}>
             <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-              <Typography component="h2" variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
+              <Typography
+                component="h2"
+                variant="h5"
+                sx={{ fontWeight: 700, mb: 2 }}
+              >
                 Mitgliedsbeiträge (jährlich)
               </Typography>
               <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
                 Ab 2027:
               </Typography>
               <Box component="ul" sx={{ pl: 2.5 }}>
-                <li><Typography>Schüler/Jugendliche (0 - 17 Jahre) 15,- €</Typography></li>
-                <li><Typography>Junioren (18 - 20 Jahre) 20,- €</Typography></li>
-                <li><Typography>Erwachsene (ab 21 Jahren) 50,- €</Typography></li>
+                <li>
+                  <Typography>
+                    Schüler/Jugendliche (0 - 17 Jahre) 15,- €
+                  </Typography>
+                </li>
+                <li>
+                  <Typography>Junioren (18 - 20 Jahre) 20,- €</Typography>
+                </li>
+                <li>
+                  <Typography>Erwachsene (ab 21 Jahren) 50,- €</Typography>
+                </li>
               </Box>
             </CardContent>
           </Card>
@@ -71,7 +83,11 @@ export function Join() {
         <Grid size={{ xs: 12, md: 6 }}>
           <Card variant="outlined" sx={{ height: "100%", borderRadius: 3 }}>
             <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-              <Typography component="h2" variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
+              <Typography
+                component="h2"
+                variant="h5"
+                sx={{ fontWeight: 700, mb: 2 }}
+              >
                 Aufnahmeantrag
               </Typography>
               <Typography color="text.secondary">

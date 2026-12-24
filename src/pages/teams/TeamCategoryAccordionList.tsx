@@ -11,8 +11,10 @@ import {
   ListItemText,
   Stack,
   Typography,
+  IconButton,
 } from "@mui/material"
 import ExpandMoreOutlinedIcon from "@mui/icons-material/ExpandMoreOutlined"
+import AddOutlinedIcon from "@mui/icons-material/AddOutlined"
 import type { TeamCategoryData, TeamSelection } from "./teamData"
 
 type TeamCategoryAccordionListProps = {
@@ -25,7 +27,10 @@ type TeamCategoryAccordionListProps = {
     categoryKey: string,
     label: string,
     detail: TeamCategoryData["teams"][number]["detail"],
+    team?: TeamCategoryData["teams"][number]["team"],
   ) => void
+  onAddTeam?: (categoryKey: string) => void
+  isAdmin?: boolean
 }
 
 export function TeamCategoryAccordionList(
@@ -119,13 +124,35 @@ export function TeamCategoryAccordionList(
               <Typography variant="h6" sx={{ fontWeight: 700 }}>
                 {category.title}
               </Typography>
-              <Chip
-                size="small"
-                label={`${category.teams.length} ${
-                  category.teams.length === 1 ? "Mannschaft" : "Mannschaften"
-                }`}
-                variant="outlined"
-              />
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{ alignItems: "center" }}
+              >
+                <Chip
+                  size="small"
+                  label={`${category.teams.length} ${
+                    category.teams.length === 1 ? "Mannschaft" : "Mannschaften"
+                  }`}
+                  variant="outlined"
+                />
+                {props.isAdmin && props.onAddTeam && (
+                  <IconButton
+                    component="span"
+                    size="small"
+                    color="primary"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      props.onAddTeam?.(category.key)
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${category.title} Mannschaft hinzufügen`}
+                  >
+                    <AddOutlinedIcon />
+                  </IconButton>
+                )}
+              </Stack>
             </Stack>
           </AccordionSummary>
           <AccordionDetails
@@ -153,7 +180,12 @@ export function TeamCategoryAccordionList(
                   key={team.label}
                   selected={props.selectedTeam?.label === team.label}
                   onClick={() =>
-                    props.onSelectTeam(category.key, team.label, team.detail)
+                    props.onSelectTeam(
+                      category.key,
+                      team.label,
+                      team.detail,
+                      team.team,
+                    )
                   }
                   sx={{ py: 1.25, px: 2.5 }}
                 >

@@ -14,14 +14,6 @@ import { ShootingRange25Meter } from "./pages/shooting-ranges/ShootingRange25Met
 import { ShootingRange50Meter } from "./pages/shooting-ranges/ShootingRange50Meter"
 import { ShootingRangeBow } from "./pages/shooting-ranges/ShootingRangeBow"
 import { ShootingRanges } from "./pages/shooting-ranges/ShootingRanges"
-import { AirPistolOne } from "./pages/teams/air-pistol/AirPistolOne"
-import { AirRifleFour } from "./pages/teams/air-rifle/AirRifleFour"
-import { AirRifleOne } from "./pages/teams/air-rifle/AirRifleOne"
-import { AirRifleThree } from "./pages/teams/air-rifle/AirRifleThree"
-import { AirRifleTwo } from "./pages/teams/air-rifle/AirRifleTwo"
-import { BowOne } from "./pages/teams/bow/BowOne"
-import { SportPistolThree } from "./pages/teams/sport-pistol/SportPistolThree"
-import { SportPistolTwo } from "./pages/teams/sport-pistol/SportPistolTwo"
 import { Teams } from "./pages/teams/Teams"
 import { Youth } from "./pages/youth/Youth"
 import { RoutePath } from "./RoutePath"
@@ -39,8 +31,6 @@ import { RoyalShooting2025 } from "./pages/events/2025/RoyalShooting2025"
 import { CityFestival2026 } from "./pages/events/2026/CityFestival2026"
 import { RoyalShooting2026 } from "./pages/events/2026/RoyalShooting2026"
 import { SummerHolidayProgram2026 } from "./pages/events/2026/SummerHolidayProgram2026"
-import { NineMMOne } from "./pages/teams/9mm/NineMMOne"
-import { NineMMTwo } from "./pages/teams/9mm/NineMMTwo"
 import { MembershipFeeIncrease } from "./pages/club/MembershipFeeIncrease"
 import { Login } from "./pages/auth/Login"
 import { Administration } from "./pages/admin/Administration"
@@ -124,47 +114,6 @@ export function AppRoutes() {
         element={<SummerHolidayProgram2026 />}
       />
       <Route path={`/${RoutePath.Teams}`} element={<Teams />} />
-      <Route
-        path={`/${RoutePath.Teams}/luftgewehr-1`}
-        element={<AirRifleOne />}
-      />
-      <Route
-        path={`/${RoutePath.Teams}/luftgewehr-2`}
-        element={<AirRifleTwo />}
-      />
-      <Route
-        path={`/${RoutePath.Teams}/luftgewehr-3`}
-        element={<AirRifleThree />}
-      />
-      <Route
-        path={`/${RoutePath.Teams}/luftgewehr-4`}
-        element={<AirRifleFour />}
-      />
-      <Route
-        path={`/${RoutePath.Teams}/luftpistole-1`}
-        element={<AirPistolOne />}
-      />
-      <Route path={`/${RoutePath.Teams}/bogen-1`} element={<BowOne />} />
-      {/*<Route
-            path={`/${RoutePath.Teams}/sportpistole-1`}
-            element={<SportPistolOne />}
-            />*/}
-      <Route
-        path={`/${RoutePath.Teams}/sportpistole-2`}
-        element={<SportPistolTwo />}
-      />
-      <Route
-        path={`/${RoutePath.Teams}/sportpistole-3`}
-        element={<SportPistolThree />}
-      />
-      <Route
-        path={`/${RoutePath.Teams}/gebrauchspistole-1`}
-        element={<NineMMOne />}
-      />
-      <Route
-        path={`/${RoutePath.Teams}/gebrauchspistole-2`}
-        element={<NineMMTwo />}
-      />
       <Route
         path={`/${RoutePath.ShootingRanges}`}
         element={<ShootingRanges />}

@@ -236,7 +236,8 @@ export function DataProtection() {
       <p>
         Sie haben das Recht zu verlangen, dass die Sie betreffenden Daten, die
         Sie uns bereitgestellt haben nach Maßgabe der gesetzlichen Vorgaben zu
-        erhalten und deren Übermittlung an andere Verantwortliche zu fordern.{" "}
+        erhalten und deren Übermittlung an andere Verantwortliche zu
+        fordern.{" "}
       </p>
       <p>
         Sie haben ferner nach Maßgabe der gesetzlichen Vorgaben das Recht, eine

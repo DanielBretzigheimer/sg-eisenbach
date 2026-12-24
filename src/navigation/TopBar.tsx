@@ -3,13 +3,7 @@ import IconButton from "@mui/material/IconButton"
 import Toolbar from "@mui/material/Toolbar"
 import MenuIcon from "@mui/icons-material/Menu"
 import Typography from "@mui/material/Typography"
-import {
-  Box,
-  Button,
-  Container,
-  Stack,
-  useMediaQuery,
-} from "@mui/material"
+import { Box, Button, Container, Stack, useMediaQuery } from "@mui/material"
 import { navigationTargets } from "./navigation-target"
 import { useLocation, useNavigate } from "react-router-dom"
 
@@ -63,7 +57,7 @@ export function TopBar(props: TopBarProps) {
                 flexShrink: 0,
               }}
             >
-            <img src="/images/logo.png" className="invert-dark" />
+              <img src="/images/logo.png" className="invert-dark" />
             </Box>
             <Typography
               sx={{
@@ -111,5 +105,5 @@ export function TopBar(props: TopBarProps) {
         </Toolbar>
       </Container>
     </AppBar>
-  );
+  )
 }

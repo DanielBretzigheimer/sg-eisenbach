@@ -12,11 +12,14 @@ export function SummerBiathlon2023() {
       <Grid
         size={{
           xs: 12,
-          md: 6
-        }}>
-        <Stack sx={{
-          gap: 2
-        }}>
+          md: 6,
+        }}
+      >
+        <Stack
+          sx={{
+            gap: 2,
+          }}
+        >
           <Card>
             <CardContent>
               <Typography variant="h6">Veranstaltungsort:</Typography>
@@ -126,10 +129,11 @@ export function SummerBiathlon2023() {
       <Grid
         size={{
           xs: 12,
-          md: 6
-        }}>
+          md: 6,
+        }}
+      >
         <CaptionImage src="images/pages/events/2023/summer-biathlon/summer-biathlon-2023.jpg" />
       </Grid>
     </Grid>
-  );
+  )
 }

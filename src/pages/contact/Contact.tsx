@@ -34,8 +34,8 @@ export default function Contact() {
           Kontakt
         </Typography>
         <Typography color="text.secondary" sx={{ maxWidth: 720 }}>
-          Öffnungszeiten, Anfahrt und Ansprechpartner der
-          Schützengesellschaft Eisenbach.
+          Öffnungszeiten, Anfahrt und Ansprechpartner der Schützengesellschaft
+          Eisenbach.
         </Typography>
       </Box>
 
@@ -43,11 +43,19 @@ export default function Contact() {
         <Grid
           size={{
             xs: 12,
-            md: 6
-          }}>
-          <Card variant="outlined" sx={{ height: "100%", borderRadius: 3, overflow: "hidden" }}>
+            md: 6,
+          }}
+        >
+          <Card
+            variant="outlined"
+            sx={{ height: "100%", borderRadius: 3, overflow: "hidden" }}
+          >
             <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-              <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 2.5 }}>
+              <Stack
+                direction="row"
+                spacing={1.5}
+                sx={{ alignItems: "center", mb: 2.5 }}
+              >
                 <Box
                   sx={{
                     width: 44,
@@ -61,29 +69,33 @@ export default function Contact() {
                 >
                   <AccessTimeOutlinedIcon />
                 </Box>
-                <Typography component="h2" variant="h5" sx={{ fontWeight: 700 }}>
+                <Typography
+                  component="h2"
+                  variant="h5"
+                  sx={{ fontWeight: 700 }}
+                >
                   Öffnungszeiten
                 </Typography>
               </Stack>
               <Table>
-              <TableBody>
-                <TableRow>
-                  <TableCell>Dienstag</TableCell>
-                  <TableCell>18:00 - 21:00 Uhr</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>Freitag</TableCell>
-                  <TableCell>19:00 - 23:00 Uhr</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>Samstag</TableCell>
-                  <TableCell>15:00 - 18:00 Uhr</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>Sonntag</TableCell>
-                  <TableCell>09:00 - 12:00 Uhr</TableCell>
-                </TableRow>
-              </TableBody>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>Dienstag</TableCell>
+                    <TableCell>18:00 - 21:00 Uhr</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>Freitag</TableCell>
+                    <TableCell>19:00 - 23:00 Uhr</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>Samstag</TableCell>
+                    <TableCell>15:00 - 18:00 Uhr</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>Sonntag</TableCell>
+                    <TableCell>09:00 - 12:00 Uhr</TableCell>
+                  </TableRow>
+                </TableBody>
               </Table>
             </CardContent>
           </Card>
@@ -91,18 +103,30 @@ export default function Contact() {
         <Grid
           size={{
             xs: 12,
-            md: 6
-          }}>
-          <Card variant="outlined" sx={{ height: "100%", borderRadius: 3, overflow: "hidden" }}>
+            md: 6,
+          }}
+        >
+          <Card
+            variant="outlined"
+            sx={{ height: "100%", borderRadius: 3, overflow: "hidden" }}
+          >
             <CardActionArea
               onClick={() =>
                 (window.location.href = "https://goo.gl/maps/55MD6xgH3XLEAhPb8")
               }
             >
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 2 }}>
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  sx={{ alignItems: "center", mb: 2 }}
+                >
                   <LocationOnOutlinedIcon color="primary" />
-                  <Typography component="h2" variant="h5" sx={{ fontWeight: 700 }}>
+                  <Typography
+                    component="h2"
+                    variant="h5"
+                    sx={{ fontWeight: 700 }}
+                  >
                     Anfahrt
                   </Typography>
                   <IconButton size="small" sx={{ ml: "auto !important" }}>
@@ -117,7 +141,11 @@ export default function Contact() {
             <Divider />
             <Stack divider={<Divider flexItem />}>
               <CardContent sx={{ px: { xs: 3, md: 4 }, py: 2.5 }}>
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  sx={{ alignItems: "center" }}
+                >
                   <PhoneOutlinedIcon color="primary" />
                   <Box>
                     <Typography variant="subtitle2" color="text.secondary">
@@ -128,7 +156,11 @@ export default function Contact() {
                 </Stack>
               </CardContent>
               <CardContent sx={{ px: { xs: 3, md: 4 }, py: 2.5 }}>
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  sx={{ alignItems: "center" }}
+                >
                   <MailOutlineOutlinedIcon color="primary" />
                   <Box>
                     <Typography variant="subtitle2" color="text.secondary">
@@ -140,15 +172,23 @@ export default function Contact() {
                   </Box>
                 </Stack>
               </CardContent>
-              <CardActionArea onClick={() => nav(`/${RoutePath.Contact}/trial-shooting`)}>
+              <CardActionArea
+                onClick={() => nav(`/${RoutePath.Contact}/trial-shooting`)}
+              >
                 <CardContent sx={{ px: { xs: 3, md: 4 }, py: 2.5 }}>
-                  <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                  <Stack
+                    direction="row"
+                    spacing={1.5}
+                    sx={{ alignItems: "center" }}
+                  >
                     <EventOutlinedIcon color="primary" />
                     <Box sx={{ flexGrow: 1 }}>
                       <Typography variant="subtitle2" color="text.secondary">
                         Schnuppertraining
                       </Typography>
-                      <Typography sx={{ fontWeight: 700 }}>Mehr erfahren</Typography>
+                      <Typography sx={{ fontWeight: 700 }}>
+                        Mehr erfahren
+                      </Typography>
                     </Box>
                     <ArrowForwardOutlinedIcon color="action" />
                   </Stack>
@@ -162,11 +202,19 @@ export default function Contact() {
             <Grid
               size={{
                 xs: 12,
-                md: 6
-              }}>
-              <Card variant="outlined" sx={{ height: "100%", borderRadius: 3, overflow: "hidden" }}>
+                md: 6,
+              }}
+            >
+              <Card
+                variant="outlined"
+                sx={{ height: "100%", borderRadius: 3, overflow: "hidden" }}
+              >
                 <CardContent sx={{ p: { xs: 3, md: 4 }, pb: 1 }}>
-                  <Typography component="h2" variant="h5" sx={{ fontWeight: 700 }}>
+                  <Typography
+                    component="h2"
+                    variant="h5"
+                    sx={{ fontWeight: 700 }}
+                  >
                     Vorstandschaft
                   </Typography>
                 </CardContent>
@@ -235,9 +283,13 @@ export default function Contact() {
             <Grid
               size={{
                 xs: 12,
-                md: 6
-              }}>
-              <Card variant="outlined" sx={{ height: "100%", borderRadius: 3, overflow: "hidden" }}>
+                md: 6,
+              }}
+            >
+              <Card
+                variant="outlined"
+                sx={{ height: "100%", borderRadius: 3, overflow: "hidden" }}
+              >
                 <CardMedia
                   component="img"
                   image="images/pages/contact/board.jpg"
@@ -263,5 +315,5 @@ export default function Contact() {
         </Grid>
       </Grid>
     </Box>
-  );
+  )
 }

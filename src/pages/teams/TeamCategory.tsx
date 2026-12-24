@@ -1,5 +1,15 @@
 import type { ReactNode } from "react"
-import { Card, CardContent, CardMedia, Divider, Grid, Typography } from "@mui/material"
+import {
+  Card,
+  CardContent,
+  CardMedia,
+  Divider,
+  Grid,
+  IconButton,
+  Stack,
+  Typography,
+} from "@mui/material"
+import AddOutlinedIcon from "@mui/icons-material/AddOutlined"
 
 type TeamCategoryProps = {
   imageSrc: string
@@ -7,6 +17,9 @@ type TeamCategoryProps = {
   children?: ReactNode
   isSelected?: boolean
   fullWidth?: boolean
+  categoryKey?: string
+  isAdmin?: boolean
+  onAddTeam?: (categoryKey: string) => void
 }
 
 export function TeamCategory(props: TeamCategoryProps) {
@@ -38,9 +51,24 @@ export function TeamCategory(props: TeamCategoryProps) {
       />
       <Divider />
       <CardContent sx={{ py: 2 }}>
-        <Typography component="h2" variant="h5" sx={{ fontWeight: 700 }}>
-          {props.title}
-        </Typography>
+        <Stack
+          direction="row"
+          sx={{ alignItems: "center", justifyContent: "space-between" }}
+        >
+          <Typography component="h2" variant="h5" sx={{ fontWeight: 700 }}>
+            {props.title}
+          </Typography>
+          {props.isAdmin && props.categoryKey && props.onAddTeam && (
+            <IconButton
+              size="small"
+              color="primary"
+              onClick={() => props.onAddTeam?.(props.categoryKey!)}
+              aria-label={`${props.title} Mannschaft hinzufügen`}
+            >
+              <AddOutlinedIcon />
+            </IconButton>
+          )}
+        </Stack>
       </CardContent>
       <Divider />
       {props.children}

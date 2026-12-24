@@ -35,10 +35,10 @@ export function ShootingRange25Meter() {
           <Card variant="outlined" sx={{ height: "100%", borderRadius: 3 }}>
             <CardContent sx={{ p: { xs: 3, md: 4 } }}>
               <Typography color="text.secondary" sx={{ mb: 2 }}>
-                Unser 25 Meter Stand befindet sich hinter unserem 10 Meter Stand.
-                Er ist über einen separaten Eingang zugänglich. Der Stand kann
-                zum Schießen von Sportpistolen, Vorderlader Pistolen und gebraucht
-                Pistolen genutzt werden.
+                Unser 25 Meter Stand befindet sich hinter unserem 10 Meter
+                Stand. Er ist über einen separaten Eingang zugänglich. Der Stand
+                kann zum Schießen von Sportpistolen, Vorderlader Pistolen und
+                gebraucht Pistolen genutzt werden.
               </Typography>
               <Typography color="text.secondary">
                 Zusätzlich zu den normalen Scheiben befinden sich auf diesem
@@ -74,7 +74,10 @@ export function ShootingRange25Meter() {
         </Box>
       </Card>
 
-      <Card variant="outlined" sx={{ borderRadius: 3, overflow: "hidden", p: 2 }}>
+      <Card
+        variant="outlined"
+        sx={{ borderRadius: 3, overflow: "hidden", p: 2 }}
+      >
         <Typography component="h2" variant="h5" sx={{ fontWeight: 700, p: 1 }}>
           Standplan
         </Typography>

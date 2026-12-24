@@ -78,7 +78,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
   async function signIn(email: string, password: string) {
     if (!supabase) throw new Error("Supabase ist nicht konfiguriert.")
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    })
     if (error) throw error
     if (!data.user) return null
     return loadProfile(data.user.id)

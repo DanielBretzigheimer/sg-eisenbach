@@ -140,5 +140,5 @@ export default function NavigationDrawer(props: NavigationDrawerProps) {
         </List>
       </Drawer>
     </>
-  );
+  )
 }
