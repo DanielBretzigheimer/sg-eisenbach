@@ -74,6 +74,7 @@ export function TopBar(props: TopBarProps) {
             navigationTargets.map((target) => (
               <Button
                 key={target.route}
+                variant="text"
                 color="inherit"
                 onClick={() => navigate(`/${target.route}`)}
                 sx={{
