@@ -42,6 +42,39 @@ export type Database = {
         }
         Relationships: []
       }
+      club_alerts: {
+        Row: {
+          action_link: string
+          active: boolean
+          created_at: string
+          detail: string
+          id: number
+          location: string
+          title: string
+          type: Database["public"]["Enums"]["club_alert_type"]
+        }
+        Insert: {
+          action_link?: string
+          active?: boolean
+          created_at?: string
+          detail?: string
+          id?: number
+          location?: string
+          title: string
+          type?: Database["public"]["Enums"]["club_alert_type"]
+        }
+        Update: {
+          action_link?: string
+          active?: boolean
+          created_at?: string
+          detail?: string
+          id?: number
+          location?: string
+          title?: string
+          type?: Database["public"]["Enums"]["club_alert_type"]
+        }
+        Relationships: []
+      }
       club_events: {
         Row: {
           created_at: string
@@ -162,6 +195,7 @@ export type Database = {
     }
     Enums: {
       app_user_role: "member" | "reporter" | "admin"
+      club_alert_type: "success" | "info" | "warning" | "error"
     }
     CompositeTypes: {
       [_ in never]: never

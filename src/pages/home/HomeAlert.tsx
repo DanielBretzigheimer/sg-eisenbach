@@ -1,24 +1,32 @@
 import { useNavigate } from "react-router-dom"
+import { useEffect, useState } from "react"
 import { Alert, AlertTitle, IconButton, Tooltip } from "@mui/material"
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined"
+import { supabase } from "../../lib/supabase"
+import type { Tables } from "../../lib/database.types"
 
-type HomeAlertProps = {
-  title: string
-  content: string
-  action: {
-    /**
-     * May be a route path, an element id, or an external url.
-     */
-    target: string
-  }
-}
+type ClubAlert = Tables<"club_alerts">
 
-export function HomeAlert(props: HomeAlertProps) {
+export function HomeAlert() {
   const navigate = useNavigate()
+  const [alert, setAlert] = useState<ClubAlert | null>(null)
+
+  useEffect(() => {
+    if (!supabase) return
+
+    void supabase
+      .from("club_alerts")
+      .select("*")
+      .eq("location", "home")
+      .maybeSingle()
+      .then(({ data }) => setAlert(data?.active ? data : null))
+  }, [])
+
+  if (!alert) return null
 
   return (
     <Alert
-      severity="info"
+      severity={alert.type}
       variant="outlined"
       sx={{
         borderRadius: 3,
@@ -30,22 +38,17 @@ export function HomeAlert(props: HomeAlertProps) {
             size="small"
             aria-label="Weitere Informationen"
             onClick={() => {
-              if (props.action.target.startsWith("http")) {
-                window.open(
-                  props.action.target,
-                  "_blank",
-                  "noopener,noreferrer",
-                )
+              if (!alert.action_link) return
+              if (alert.action_link.startsWith("http")) {
+                window.open(alert.action_link, "_blank", "noopener,noreferrer")
                 return
               }
-
-              if (props.action.target.startsWith("/")) {
-                navigate(props.action.target)
+              if (alert.action_link.startsWith("/")) {
+                navigate(alert.action_link)
                 return
               }
-
               document
-                .getElementById(props.action.target)
+                .getElementById(alert.action_link)
                 ?.scrollIntoView({ behavior: "smooth", block: "start" })
             }}
           >
@@ -54,8 +57,8 @@ export function HomeAlert(props: HomeAlertProps) {
         </Tooltip>
       }
     >
-      <AlertTitle>{props.title}</AlertTitle>
-      {props.content}
+      <AlertTitle>{alert.title}</AlertTitle>
+      {alert.detail}
     </Alert>
   )
 }

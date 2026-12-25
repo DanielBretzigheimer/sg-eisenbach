@@ -6,9 +6,9 @@ import { DesktopTeamSelectionOverview } from "./DesktopTeamSelectionOverview"
 import { MobileTeamDrawer } from "./MobileTeamDrawer"
 import { TeamDetails } from "./TeamDetails"
 import { TeamFormDialog, type ClubTeam } from "./TeamFormDialog"
-import { DeleteTeamDialog } from "./DeleteTeamDialog"
 import { supabase } from "../../lib/supabase"
 import { useAuth } from "../../lib/auth"
+import { ConfirmDeleteDialog } from "../../controls/ConfirmDeleteDialog"
 
 export function Teams() {
   const isMobile = useMediaQuery("(max-width:899.95px)")
@@ -229,14 +229,31 @@ export function Teams() {
           void loadTeams(preservedTeamId)
         }}
       />
-      <DeleteTeamDialog
+      <ConfirmDeleteDialog
         open={Boolean(deleteTarget)}
-        team={deleteTarget}
-        onClose={() => setDeleteTarget(null)}
-        onDeleted={() => {
+        title="Mannschaft löschen?"
+        elementName={deleteTarget?.name ?? ""}
+        onConfirm={async () => {
+          if (!supabase || !deleteTarget) {
+            throw new Error("Mannschaft konnte nicht gefunden werden.")
+          }
+          const { error: deleteError } = await supabase
+            .from("club_teams")
+            .delete()
+            .eq("id", deleteTarget.id)
+          if (deleteError) throw new Error(deleteError.message)
+          if (deleteTarget.image_path) {
+            await supabase.storage
+              .from("team-images")
+              .remove([deleteTarget.image_path])
+          }
+        }}
+        onClose={(deleted) => {
           setDeleteTarget(null)
-          closeSelection()
-          void loadTeams()
+          if (deleted) {
+            closeSelection()
+            void loadTeams()
+          }
         }}
       />
     </Box>

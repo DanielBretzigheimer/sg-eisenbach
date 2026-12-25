@@ -67,6 +67,8 @@ Deno.serve(async (request) => {
   }
 
   let body: {
+    operation?: "create" | "update" | "delete"
+    userId?: string
     firstname?: string
     lastname?: string
     birthday?: string | null
@@ -87,10 +89,40 @@ Deno.serve(async (request) => {
   const lastname = body.lastname?.trim()
   const mail = body.mail?.trim().toLowerCase()
   const role = body.role
+  const operation = body.operation ?? "create"
+  const userId = body.userId
   const birthday =
     body.birthday && /^\d{4}-\d{2}-\d{2}$/.test(body.birthday)
       ? body.birthday
       : null
+
+  const adminClient = createClient(supabaseUrl, supabaseServiceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  })
+
+  if (operation === "delete") {
+    if (!userId) {
+      return new Response(JSON.stringify({ error: "Benutzer-ID fehlt." }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      })
+    }
+
+    const { error: deleteError } =
+      await adminClient.auth.admin.deleteUser(userId)
+
+    if (deleteError) {
+      return new Response(JSON.stringify({ error: deleteError.message }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      })
+    }
+
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    })
+  }
 
   if (!firstname || !lastname || !mail) {
     return new Response(
@@ -111,6 +143,55 @@ Deno.serve(async (request) => {
     })
   }
 
+  if (operation === "update") {
+    if (!userId) {
+      return new Response(JSON.stringify({ error: "Benutzer-ID fehlt." }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      })
+    }
+
+    const { error: authUpdateError } =
+      await adminClient.auth.admin.updateUserById(userId, {
+        email: mail,
+        email_confirm: true,
+        user_metadata: { firstname, lastname, birthday, mail, role },
+      })
+
+    if (authUpdateError) {
+      return new Response(JSON.stringify({ error: authUpdateError.message }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      })
+    }
+
+    const { error: profileUpdateError } = await adminClient
+      .from("app_users")
+      .update({
+        firstname,
+        lastname,
+        birthday,
+        mail,
+        role,
+      })
+      .eq("id", userId)
+
+    if (profileUpdateError) {
+      return new Response(
+        JSON.stringify({ error: profileUpdateError.message }),
+        {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
+      )
+    }
+
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    })
+  }
+
   const bytes = new Uint8Array(18)
   crypto.getRandomValues(bytes)
   const password =
@@ -119,10 +200,6 @@ Deno.serve(async (request) => {
         byte % 58,
       ),
     ).join("") + "!A2"
-
-  const adminClient = createClient(supabaseUrl, supabaseServiceRoleKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  })
 
   const { data: created, error: createError } =
     await adminClient.auth.admin.createUser({

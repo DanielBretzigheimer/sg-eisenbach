@@ -21,13 +21,7 @@ export function Home() {
 
   return (
     <Box>
-      <HomeAlert
-        title="Beitragserhöhung ab 2027"
-        content="An der letzten Jahreshauptversammlung wurde einstimmig beschlossen, den Mitgliedsbeitrag zu erhöhen. Der Mitgliedsbeitrag erhöht sich ab 2027 auf 50 €. Die Jugend ist von der Erhöhung ausgenommen."
-        action={{
-          target: `/${RoutePath.Club}/membership-fee-increase`,
-        }}
-      />
+      <HomeAlert />
       <Grid container spacing={3} sx={{ my: { xs: 2, md: 3 } }}>
         <Grid size={{ xs: 12, md: 6 }}>
           <Card

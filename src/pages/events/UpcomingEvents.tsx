@@ -20,7 +20,7 @@ import "dayjs/locale/de"
 import { useAuth } from "../../lib/auth"
 import type { Tables } from "../../lib/database.types"
 import { supabase } from "../../lib/supabase"
-import { DeleteEventDialog } from "./DeleteEventDialog"
+import { ConfirmDeleteDialog } from "../../controls/ConfirmDeleteDialog"
 import { EventFormDialog } from "./EventFormDialog"
 
 dayjs.locale("de")
@@ -275,13 +275,23 @@ export function UpcomingEvents({
           void loadEvents()
         }}
       />
-      <DeleteEventDialog
+      <ConfirmDeleteDialog
         open={Boolean(deleteTarget)}
-        event={deleteTarget}
-        onClose={() => setDeleteTarget(null)}
-        onDeleted={() => {
+        title="Termin löschen?"
+        elementName={deleteTarget?.name ?? ""}
+        onConfirm={async () => {
+          if (!supabase || !deleteTarget) {
+            throw new Error("Termin konnte nicht gefunden werden.")
+          }
+          const { error: deleteError } = await supabase
+            .from("club_events")
+            .delete()
+            .eq("id", deleteTarget.id)
+          if (deleteError) throw new Error(deleteError.message)
+        }}
+        onClose={(deleted) => {
           setDeleteTarget(null)
-          void loadEvents()
+          if (deleted) void loadEvents()
         }}
       />
     </>
