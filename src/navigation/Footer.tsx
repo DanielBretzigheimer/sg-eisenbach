@@ -15,6 +15,8 @@ export function Footer() {
       sx={{
         gap: 2,
         display: "flex",
+        flexDirection: { xs: "column", sm: "row" },
+        alignItems: { xs: "flex-start", sm: "center" },
         pb: 2,
       }}
     >
