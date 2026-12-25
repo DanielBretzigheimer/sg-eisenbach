@@ -25,7 +25,6 @@ export function Home() {
         title="Beitragserhöhung ab 2027"
         content="An der letzten Jahreshauptversammlung wurde einstimmig beschlossen, den Mitgliedsbeitrag zu erhöhen. Der Mitgliedsbeitrag erhöht sich ab 2027 auf 50 €. Die Jugend ist von der Erhöhung ausgenommen."
         action={{
-          text: "Details",
           target: `/${RoutePath.Club}/membership-fee-increase`,
         }}
       />

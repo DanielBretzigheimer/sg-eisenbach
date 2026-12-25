@@ -1,11 +1,11 @@
 import { useNavigate } from "react-router-dom"
-import { Alert, AlertTitle, Button } from "@mui/material"
+import { Alert, AlertTitle, IconButton, Tooltip } from "@mui/material"
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined"
 
 type HomeAlertProps = {
   title: string
   content: string
   action: {
-    text: string
     /**
      * May be a route path, an element id, or an external url.
      */
@@ -24,27 +24,34 @@ export function HomeAlert(props: HomeAlertProps) {
         borderRadius: 3,
       }}
       action={
-        <Button
-          color="inherit"
-          size="small"
-          onClick={() => {
-            if (props.action.target.startsWith("http")) {
-              window.open(props.action.target, "_blank", "noopener,noreferrer")
-              return
-            }
+        <Tooltip title="Weitere Informationen">
+          <IconButton
+            color="inherit"
+            size="small"
+            aria-label="Weitere Informationen"
+            onClick={() => {
+              if (props.action.target.startsWith("http")) {
+                window.open(
+                  props.action.target,
+                  "_blank",
+                  "noopener,noreferrer",
+                )
+                return
+              }
 
-            if (props.action.target.startsWith("/")) {
-              navigate(props.action.target)
-              return
-            }
+              if (props.action.target.startsWith("/")) {
+                navigate(props.action.target)
+                return
+              }
 
-            document
-              .getElementById(props.action.target)
-              ?.scrollIntoView({ behavior: "smooth", block: "start" })
-          }}
-        >
-          {props.action.text}
-        </Button>
+              document
+                .getElementById(props.action.target)
+                ?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }}
+          >
+            <InfoOutlinedIcon />
+          </IconButton>
+        </Tooltip>
       }
     >
       <AlertTitle>{props.title}</AlertTitle>
